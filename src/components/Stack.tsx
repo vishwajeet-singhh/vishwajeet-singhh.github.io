@@ -5,9 +5,9 @@ import {STACK} from "@/data/profile";
 const GROUP_ICONS: Record<string, LucideIcon> = {
     Languages: Code2,
     "Backend & APIs": Server,
-    "Databases & caching": Database,
+    "Data & messaging": Database,
     "Cloud & deployment": Cloud,
-    "Build, tools & logging": Wrench,
+    "Build, testing & tools": Wrench,
     "Backend concepts": Workflow,
 };
 
@@ -15,7 +15,7 @@ const Stack = () => (
     <Section
         id="skills"
         title="Technical skills"
-        lede="Technologies and concepts I've used in product development and Helix."
+        lede="Technologies and concepts I've used in product development and personal projects."
     >
         <div className="grid gap-4 sm:grid-cols-2">
             {STACK.map((group, index) => {

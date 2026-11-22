@@ -4,11 +4,16 @@ import portrait from "@/assets/profile-photo.webp";
 import {CodeforcesIcon, LeetCodeIcon} from "@/components/icons";
 import {HIGHLIGHTS, PROFILE} from "@/data/profile";
 import {useStats} from "@/lib/live-stats";
-import {availablePlatforms, formatNumber} from "@/lib/stats";
+import {availablePlatforms, formatNumber, formatPlatformNames, totalSolved} from "@/lib/stats";
 
 const Hero = () => {
     const {stats} = useStats();
     const platforms = availablePlatforms(stats);
+    const highlights = [...HIGHLIGHTS, {
+        value: platforms.length ? formatNumber(totalSolved(stats).total) : "—",
+        label: "Total problems solved",
+        detail: platforms.length ? `across ${formatPlatformNames(platforms)}` : "Coding profiles",
+    }];
     const codeforces = platforms.includes("codeforces") ? stats.platforms.codeforces : null;
     const leetcode = platforms.includes("leetcode") ? stats.platforms.leetcode : null;
     const rank = codeforces?.rating.rank?.replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -108,7 +113,7 @@ const Hero = () => {
                 )}
             </div>
             <dl className="grid grid-cols-2 border-t border-line bg-subtle/40 sm:grid-cols-4">
-                {HIGHLIGHTS.map((highlight, i) => (
+                {highlights.map((highlight, i) => (
                     <div key={highlight.label}
                          className={`flex flex-col px-5 py-5 sm:px-5 ${i % 2 ? "border-l border-line" : ""} ${i > 1 ? "border-t border-line sm:border-t-0" : ""} ${i === 2 ? "sm:border-l" : ""}`}>
                         <dt className="order-2 mt-2 text-[12px] font-medium leading-snug text-ink-2">{highlight.label}</dt>

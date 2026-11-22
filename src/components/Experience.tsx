@@ -29,7 +29,7 @@ const ContributionList = ({points}: { points: string[] }) => (
 );
 
 const COMPANIES = [...new Set(ROLES.map((role) => role.company))];
-const PRIMARY_TOOL_NAMES = new Set(["Java", "Python", "Spring Boot", "PostgreSQL", "Redis", "Docker"]);
+const PRIMARY_TOOL_NAMES = new Set(["Java", "Python", "Spring Boot", "PostgreSQL", "Redis", "Apache Kafka", "Docker"]);
 const PRIMARY_TOOLS = ROLE_STACK.filter((tool) => PRIMARY_TOOL_NAMES.has(tool));
 const MORE_TOOLS = ROLE_STACK.filter((tool) => !PRIMARY_TOOL_NAMES.has(tool));
 
