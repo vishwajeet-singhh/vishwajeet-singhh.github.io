@@ -32,14 +32,14 @@ const ActivityPanel = () => {
             .map((id) => ({id, count: snapshot.platforms[id]!.calendar[key] ?? 0}))
             .filter((row) => row.count > 0);
         return (
-            <ul className="mt-2 space-y-1 border-t border-line pt-2">
+            <ul className="mt-2 space-y-1 border-t border-outline-subtle pt-2">
                 {rows.map(({id, count}) => {
                     const Icon = PLATFORM_ICONS[id];
                     return (
-                        <li key={id} className="flex items-center gap-2 text-[12px] text-ink-2">
+                        <li key={id} className="flex items-center gap-2 text-[12px] text-on-surface-muted">
                             <Icon size={12}/>
                             <span>{PLATFORM_SHORT_NAMES[id]}</span>
-                            <span className="ml-auto pl-4 font-semibold text-ink tabular">{count}</span>
+                            <span className="ml-auto pl-4 font-semibold text-on-surface tabular-nums">{count}</span>
                         </li>
                     );
                 })}
@@ -65,8 +65,8 @@ const ActivityPanel = () => {
         <div className="card card-pad">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h3 className="text-[18px] font-semibold">Submission activity</h3>
-                    <p className="mt-1 text-[14px] text-ink-3">
+                    <h3 className="font-headline text-title-lg">Submission activity</h3>
+                    <p className="mt-1 text-[14px] text-on-surface-muted">
                         {platforms.length === 3
                             ? "Daily submissions across all three platforms."
                             : `Daily submissions on ${formatPlatformNames(platforms)}.`}
@@ -77,7 +77,7 @@ const ActivityPanel = () => {
                     aria-label="Filter by platform"
                     className="scrollbar-thin -mx-1 flex overflow-x-auto px-1 sm:mx-0 sm:px-0"
                 >
-                    <div className="inline-flex rounded-lg border border-line bg-subtle p-0.5">
+                    <div className="inline-flex rounded-lg border border-outline-subtle bg-surface-subtle p-0.5">
                         {filters.map((f) => {
                             const selected = filter === f.id;
                             return (
@@ -88,8 +88,8 @@ const ActivityPanel = () => {
                                     onClick={() => setFilter(f.id)}
                                     className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-[13px] transition-colors sm:px-3 ${
                                         selected
-                                            ? "bg-surface font-medium text-ink shadow-card"
-                                            : "text-ink-2 hover:text-ink"
+                                            ? "bg-surface font-semibold text-primary shadow-lift ring-1 ring-outline-subtle"
+                                            : "text-on-surface-muted hover:text-on-surface"
                                     }`}
                                 >
                                     {f.label}
@@ -111,12 +111,12 @@ const ActivityPanel = () => {
                 />
             </div>
 
-            <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
+            <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-outline-subtle bg-outline-subtle sm:grid-cols-4">
                 {tiles.map((tile) => (
                     <div key={tile.label} className="bg-surface px-4 py-3.5">
-                        <dt className="text-[12.5px] text-ink-3">{tile.label}</dt>
-                        <dd className="mt-1 text-[22px] font-semibold leading-tight tracking-tight">{tile.value}</dd>
-                        <dd className="text-[12px] text-ink-3">{tile.note}</dd>
+                        <dt className="text-[12.5px] text-on-surface-muted">{tile.label}</dt>
+                        <dd className="mt-1 font-display text-[22px] font-semibold leading-tight tracking-tight tabular-nums">{tile.value}</dd>
+                        <dd className="text-[12px] text-on-surface-muted">{tile.note}</dd>
                     </div>
                 ))}
             </dl>

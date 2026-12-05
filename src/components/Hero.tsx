@@ -1,127 +1,109 @@
-import {ArrowUpRight, Mail, MapPin} from "lucide-react";
-import banner from "@/assets/backend-banner.webp";
-import portrait from "@/assets/profile-photo.webp";
-import {CodeforcesIcon, LeetCodeIcon} from "@/components/icons";
-import {HIGHLIGHTS, PROFILE} from "@/data/profile";
+import {ArrowRight, Mail} from "lucide-react";
+import FlowDiagram from "@/components/FlowDiagram";
+import {GitHubIcon, LinkedInIcon} from "@/components/icons";
+import {HIGHLIGHTS, type FlowNode, PROFILE, ROLES} from "@/data/profile";
 import {useStats} from "@/lib/live-stats";
 import {availablePlatforms, formatNumber, formatPlatformNames, totalSolved} from "@/lib/stats";
+
+// Tools named in the experience section and on the CV.
+const CORE_STACK: FlowNode[] = [
+    {title: "REST API", note: ""},
+    {title: "Spring Boot", note: "", tone: "primary"},
+    {title: "Kafka", note: "", tone: "secondary"},
+    {title: "PostgreSQL", note: ""},
+];
+
+// Value colours follow the design: cobalt, teal, then ink.
+const VALUE_COLORS = ["text-primary", "text-secondary", "text-on-surface", "text-on-surface"];
 
 const Hero = () => {
     const {stats} = useStats();
     const platforms = availablePlatforms(stats);
     const highlights = [...HIGHLIGHTS, {
         value: platforms.length ? formatNumber(totalSolved(stats).total) : "—",
-        label: "Total problems solved",
-        detail: platforms.length ? `across ${formatPlatformNames(platforms)}` : "Coding profiles",
+        label: "Problems solved",
+        detail: platforms.length ? `on ${formatPlatformNames(platforms)}` : "coding profiles",
     }];
-    const codeforces = platforms.includes("codeforces") ? stats.platforms.codeforces : null;
-    const leetcode = platforms.includes("leetcode") ? stats.platforms.leetcode : null;
-    const rank = codeforces?.rating.rank?.replace(/\b\w/g, (letter) => letter.toUpperCase());
-    const rating = leetcode?.rating?.current;
-    const codingProfiles = [
-        ...(leetcode ? [{
-            id: "leetcode", name: "LeetCode", Icon: LeetCodeIcon, url: leetcode.url,
-            label: "Rating", value: rating != null ? formatNumber(rating) : "—", solved: leetcode.total,
-            accessibleLabel: rating != null ? `LeetCode contest rating: ${rating}; ${leetcode.total} problems solved` : "LeetCode profile; contest rating unavailable",
-        }] : []),
-        ...(codeforces ? [{
-            id: "codeforces", name: "Codeforces", Icon: CodeforcesIcon, url: codeforces.url,
-            label: "Rank", value: rank ?? "—", solved: codeforces.total,
-            accessibleLabel: rank ? `Codeforces rank: ${rank}; ${codeforces.total} problems solved` : "Codeforces profile; rank unavailable",
-        }] : []),
-    ];
-    const hasProfiles = codingProfiles.length > 0;
 
     return (
-        <section id="top" aria-labelledby="profile-name" className="card overflow-hidden fade-up">
-            <div className="profile-cover relative overflow-hidden" aria-hidden="true">
-                <img src={banner} alt="" width={1920} height={640}
-                     className="absolute inset-0 h-full w-full object-cover object-[65%_center] sm:object-center"/>
-                <span
-                    className="absolute left-5 top-5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-accent-strong sm:left-7 sm:text-[11px]">
-                    Backend development
-                </span>
-            </div>
-            <div
-                className={`grid gap-5 px-5 pb-5 sm:gap-6 sm:px-7 sm:pb-7 ${hasProfiles ? "lg:grid-cols-[minmax(0,1fr)_240px]" : ""}`}>
-                <div className="min-w-0">
-                    <img src={portrait} alt="Vishwajeet Pratap Singh" width={640} height={640}
-                         className="relative -mt-14 h-28 w-28 rounded-full border-4 border-white bg-surface object-cover object-center sm:-mt-16 sm:h-36 sm:w-36"
-                         style={{objectPosition: "center", objectFit: "cover"}}
-                    />
-                    <div className="mt-4">
-                        <h1 id="profile-name"
-                            className="text-[28px] font-semibold leading-tight sm:text-[32px]">{PROFILE.name}</h1>
-                        <p className="mt-1 text-[17px] font-medium text-ink sm:text-[18px]">
-                            Software Development Engineer-1
-                        </p>
-                        <p className="mt-3 text-[14px] leading-relaxed text-ink-2">
-                            Java · Python · Spring Boot · REST APIs · Microservices · Databases
-                        </p>
-                        <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
-                            Backend Developer with ~3 years of experience building and improving backend services.
-                        </p>
-                        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[12px] text-ink-3">
-                            <p className="inline-flex items-center gap-1.5"><MapPin size={14}
-                                                                                    aria-hidden="true"/>{PROFILE.location} ·
-                                IST</p>
-                            <span>vishwajeet.me</span>
-                        </div>
-                    </div>
-                    <div className="mt-5 flex flex-wrap gap-2.5">
-                        <a href="#contact" className="btn-primary min-h-11"><Mail size={16} aria-hidden="true"/>Get in
-                            touch</a>
-                        <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer"
-                           className="btn-secondary min-h-11">
-                            View résumé<ArrowUpRight size={16} aria-hidden="true"/>
+        <section id="top" aria-labelledby="hero-title" className="page-container pb-16 pt-12 md:pb-20 md:pt-20">
+            <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
+                <div className="flex flex-col gap-gutter-lg lg:col-span-7">
+                    <p className="inline-flex items-center gap-gutter-sm self-start rounded-full border border-outline-subtle bg-secondary-soft px-3.5 py-1.5">
+                        <span className="inline-block h-2 w-2 rounded-full bg-secondary" aria-hidden="true"/>
+                        <span className="font-mono text-mono-sm text-on-secondary-soft">
+                            {ROLES[0].title} · {PROFILE.company}
+                        </span>
+                    </p>
+
+                    <h1 id="hero-title" className="font-display text-display-lg-mobile text-on-surface md:text-display-lg">
+                        {PROFILE.name}
+                    </h1>
+
+                    <p className="max-w-prose text-body-lg text-on-surface-muted">
+                        {PROFILE.role} with ~3 years of experience building and improving backend services with
+                        Java, Python, Spring Boot, REST APIs, microservices and databases.
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                        <a href="#contact" className="btn-primary">
+                            Get in touch
+                            <ArrowRight size={18} aria-hidden="true"/>
                         </a>
+                        <a href="#work" className="btn-secondary">Explore selected work</a>
                     </div>
+
+                    <ul className="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm border-t border-outline-subtle pt-gutter-md" aria-label="Profiles">
+                        <li>
+                            <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" className="text-link min-h-11">
+                                <GitHubIcon size={17} className="text-secondary"/>GitHub
+                            </a>
+                        </li>
+                        <li>
+                            <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-link min-h-11">
+                                <LinkedInIcon size={16} className="text-secondary"/>LinkedIn
+                            </a>
+                        </li>
+                        <li className="min-w-0">
+                            <a href={`mailto:${PROFILE.email}`} className="text-link min-h-11 break-all font-mono text-mono-md">
+                                <Mail size={18} className="shrink-0 text-secondary" aria-hidden="true"/>{PROFILE.email}
+                            </a>
+                        </li>
+                    </ul>
                 </div>
-                {hasProfiles && (
-                    <aside aria-labelledby="coding-profiles-title" aria-live="polite"
-                           className="min-w-0 overflow-hidden rounded-xl border border-line bg-surface lg:self-center">
-                        <header className="border-b border-line bg-subtle/70 px-3 py-3">
-                            <h2 id="coding-profiles-title" className="text-[13px] font-semibold text-ink">Coding profiles</h2>
-                        </header>
-                        <div className={`grid ${codingProfiles.length === 2 ? "min-[380px]:grid-cols-2 lg:grid-cols-1" : "grid-cols-1"}`}>
-                            {codingProfiles.map((profile, index) => {
-                                const Icon = profile.Icon;
-                                return (
-                                    <a key={profile.id} href={profile.url} target="_blank" rel="noopener noreferrer"
-                                       aria-label={profile.accessibleLabel}
-                                       className={`group min-w-0 px-3 py-3 transition-colors hover:bg-subtle ${index > 0 ? "border-t border-line min-[380px]:border-l min-[380px]:border-t-0 lg:border-l-0 lg:border-t" : ""}`}>
-                                        <div className="flex min-w-0 items-center gap-2">
-                                            <span className="grid h-5 w-5 shrink-0 place-items-center"><Icon size={16}/></span>
-                                            <span className="min-w-0 flex-1 text-[12px] font-semibold text-ink">{profile.name}</span>
-                                            <ArrowUpRight size={13} className="shrink-0 text-ink-3 transition-colors group-hover:text-accent" aria-hidden="true"/>
-                                        </div>
-                                        <dl className="mt-3 grid grid-cols-2 gap-3">
-                                            <div className="min-w-0">
-                                                <dt className="text-[11px] leading-4 text-ink-3">{profile.label}</dt>
-                                                <dd className="mt-1 min-h-6 break-words text-[16px] font-semibold leading-6 text-ink tabular">{profile.value}</dd>
-                                            </div>
-                                            <div className="min-w-0 text-right">
-                                                <dt className="text-[11px] leading-4 text-ink-3">Solved</dt>
-                                                <dd className="mt-1 min-h-6 text-[16px] font-semibold leading-6 text-ink tabular">{formatNumber(profile.solved)}</dd>
-                                            </div>
-                                        </dl>
-                                    </a>
-                                );
-                            })}
+
+                <aside aria-labelledby="impact-title" className="lg:col-span-5">
+                    <div className="flex flex-col gap-gutter-lg rounded-xl border border-outline-subtle bg-surface-subtle p-gutter-lg">
+                        <div className="flex items-center justify-between gap-gutter-sm border-b border-outline-subtle pb-gutter-md">
+                            <h2 id="impact-title" className="font-mono text-mono-sm uppercase text-on-surface-muted">
+                                Impact · Production
+                            </h2>
+                            <span className="rounded-full bg-secondary-soft px-2.5 py-0.5 font-mono text-mono-sm text-on-secondary-soft">
+                                Since Jan 2024
+                            </span>
                         </div>
-                    </aside>
-                )}
-            </div>
-            <dl className="grid grid-cols-2 border-t border-line bg-subtle/40 sm:grid-cols-4">
-                {highlights.map((highlight, i) => (
-                    <div key={highlight.label}
-                         className={`flex flex-col px-5 py-5 sm:px-5 ${i % 2 ? "border-l border-line" : ""} ${i > 1 ? "border-t border-line sm:border-t-0" : ""} ${i === 2 ? "sm:border-l" : ""}`}>
-                        <dt className="order-2 mt-2 text-[12px] font-medium leading-snug text-ink-2">{highlight.label}</dt>
-                        <dd className="order-1 text-[27px] font-semibold leading-none tracking-tight text-ink">{highlight.value}</dd>
-                        <dd className="order-3 mt-1 text-[11px] leading-snug text-ink-3">{highlight.detail}</dd>
+
+                        <dl className="grid grid-cols-2 gap-gutter-md" aria-live="polite">
+                            {highlights.map((highlight, i) => (
+                                <div key={highlight.label} className="flex flex-col gap-gutter-xs rounded-lg border border-outline-subtle bg-surface p-gutter-md">
+                                    <dt className="order-2 font-label text-label-md text-on-surface">{highlight.label}</dt>
+                                    <dd className={`order-1 font-display text-title-lg tabular-nums ${VALUE_COLORS[i]}`}>{highlight.value}</dd>
+                                    <dd className="order-3 text-label-md font-normal text-on-surface-muted">{highlight.detail}</dd>
+                                </div>
+                            ))}
+                        </dl>
+
+                        <div className="flex flex-col gap-gutter-sm rounded-lg border border-outline-subtle bg-primary-soft p-3">
+                            <span className="font-mono text-mono-sm uppercase text-on-primary-soft">Core backend stack</span>
+                            <FlowDiagram
+                                nodes={CORE_STACK}
+                                variant="hero"
+                                label="Core backend stack: REST APIs on Spring Boot, with Kafka messaging and PostgreSQL storage"
+                            />
+                        </div>
                     </div>
-                ))}
-            </dl>
+                </aside>
+            </div>
         </section>
     );
 };

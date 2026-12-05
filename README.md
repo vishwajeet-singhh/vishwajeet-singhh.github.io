@@ -15,14 +15,15 @@ npm run build      # type-check + production build into dist/
 
 | Path | What |
 |---|---|
-| `src/data/profile.ts` | Shared profile, About, engineering focus, achievements, experience, stack, Helix and links |
+| `src/data/profile.ts` | Shared profile, About, engineering focus, highlights, experience, stack, projects (cards + case studies) and links |
 | `src/data/platform-visibility.ts` | Show or hide individual coding profiles; missing entries stay visible |
 | `src/data/stats.json` | Stats snapshot baked into the page. Committed so builds work offline |
 | `scripts/sources.mjs` | Fetches every platform. Shared by the build script and the Worker |
 | `scripts/fetch-stats.mjs` | Writes the baked snapshot (runs before each deploy) |
 | `worker/` | Cloudflare Worker that keeps the stats fresh on visits (at most once per minute) |
-| `src/components/` | One file per section, plus `Heatmap`, `DifficultyBar`, `PlatformCard` |
-| `src/index.css` | Design tokens (colours, heatmap ramp, difficulty colours) |
+| `src/components/` | One file per section, plus shared `Section`, `FlowDiagram`, `CaseStudyDialog`, `Heatmap`, `DifficultyBar`, `PlatformCard` |
+| `tailwind.config.ts` | Design-system tokens: colours, fonts, type scale, spacing, radii, motion |
+| `src/index.css` | Shared component classes (buttons, cards, tags), heatmap ramp and difficulty colours |
 
 ## Coding-profile visibility
 
@@ -102,10 +103,15 @@ Handles are set at the top of `scripts/sources.mjs`.
 
 ## Portfolio presentation
 
-The site uses a light-only professional profile layout: blue actions, warm neutral background, white cards and a desktop engineering-focus sidebar. On smaller screens, the main content becomes a single column; engineering focus remains visible in About. Navigation, platform filters, heatmaps, live stats and visitor logging are retained.
+The site follows the "Cobalt & Teal" design system exported from Google Stitch: light only, white and slate surfaces,
+cobalt (`#1D4ED8`) for actions and teal (`#0F766E`) for metrics and labels, Plus Jakarta Sans headings, IBM Plex Sans
+body text and IBM Plex Mono labels, in a 1200px container.
 
-Public positioning is Backend Developer. Technologies are presented as tools used; all portfolio role labels use Backend Developer, including Backend Developer Intern. Keep career metrics grounded in verified experience and keep descriptive copy in `src/data/profile.ts` where practical.
+Section order: hero (headline, impact metrics and core-stack diagram), About, Selected work (project cards with a
+flow diagram; "Read case study" opens a native `<dialog>`), Experience (one row per role, contributions and tools in
+expandable panels), Technical skills, Problem solving, GitHub contributions and Contact. Navigation highlights the
+section in view; on phones it collapses into a menu.
 
-The hero profile panel reads the current Codeforces rank and LeetCode contest rating from the shared stats provider. The About problem count uses those same platforms. Values render from the saved snapshot first, then update through the existing live-stats service; there are no fixed rank/rating values in the headline. The hero side panel contains live Codeforces and LeetCode profiles, stacked on desktop and arranged in two columns below the profile on mobile.
-
-The desktop content container is capped at 1320px to use more of the screen while retaining side padding. Experience groups roles under one company with a compact timeline; accomplishment themes remain above the bullets. Additional role tools expand through a native details control.
+Public positioning is Backend Developer; role titles follow the CV (Software Engineer, Software Engineer Intern).
+Keep career metrics grounded in verified experience and keep descriptive copy in `src/data/profile.ts`. The hero's
+problems-solved metric and the About count read live from the shared stats provider.

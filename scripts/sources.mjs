@@ -400,12 +400,18 @@ async function githubJoinYear(handle, token) {
     return new Date(user.created_at).getUTCFullYear();
 }
 
-/** `prev` is the previous GitHub snapshot; finished years never change, so they're reused. */
+// Finished years can still change on GitHub (deleted repositories, private-contribution
+// settings, late pushes), so their totals are rechecked once a day rather than kept forever.
+const GITHUB_YEARS_TTL_MS = 24 * 60 * 60 * 1000;
+
+/** `prev` is the previous GitHub snapshot; finished years are reused for up to a day. */
 async function fetchGitHub(handle, prev, {token} = {}) {
     const calendar = await fetchContributionCalendar(handle);
     const dates = Object.keys(calendar).sort();
 
     const thisYear = new Date().getFullYear();
+    const checkedAt = Date.parse(prev?.yearsCheckedAt ?? "");
+    const reuseYears = Date.now() - checkedAt < GITHUB_YEARS_TTL_MS;
     let joinYear = prev?.joinYear ?? null;
     if (!joinYear) {
         try {
@@ -421,10 +427,10 @@ async function fetchGitHub(handle, prev, {token} = {}) {
     let activeDays = 0;
     let since = thisYear;
     // The trailing-year calendar always reaches back past 1 January, so the
-    // current year comes from it for free; finished years are reused.
+    // current year comes from it for free; finished years are reused while fresh.
     const thisYearSoFar = Object.fromEntries(Object.entries(calendar).filter(([day]) => day.startsWith(`${thisYear}-`)));
     for (let year = thisYear, emptyRun = 0; joinYear ? year >= joinYear : emptyRun < 2; year--) {
-        const cached = year < thisYear ? prev?.years?.[year] : sumDays(thisYearSoFar);
+        const cached = year < thisYear ? (reuseYears ? prev?.years?.[year] : undefined) : sumDays(thisYearSoFar);
         const sums = cached ?? sumDays(await fetchContributionCalendar(handle, `?from=${year}-01-01&to=${year}-12-31`));
         if (year < thisYear) years[year] = sums;
         total += sums.total;
@@ -444,6 +450,7 @@ async function fetchGitHub(handle, prev, {token} = {}) {
         calendar: trimCalendar(calendar),
         joinYear,
         years,
+        yearsCheckedAt: reuseYears ? prev.yearsCheckedAt : new Date().toISOString(),
     };
 }
 

@@ -1,5 +1,5 @@
-import {Fragment} from "react";
-import {Building2, GraduationCap} from "lucide-react";
+import {Fragment, type ReactNode, useId, useState} from "react";
+import {ChevronDown} from "lucide-react";
 import Section from "@/components/Section";
 import {EDUCATION, ROLE_STACK, ROLES} from "@/data/profile";
 
@@ -8,7 +8,7 @@ const Rich = ({text}: { text: string }) => (
     <>
         {text.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
             part.startsWith("**") ? (
-                <strong key={i} className="font-semibold text-ink">
+                <strong key={i} className="font-semibold text-on-surface">
                     {part.slice(2, -2)}
                 </strong>
             ) : (
@@ -18,124 +18,130 @@ const Rich = ({text}: { text: string }) => (
     </>
 );
 
-const ContributionList = ({points}: { points: string[] }) => (
-    <ul className="mt-3 list-disc space-y-3 pl-4 marker:text-ink-3">
-        {points.map((point) => (
-            <li key={point} className="pl-1 text-[15px] leading-relaxed text-ink-2">
-                <Rich text={point}/>
-            </li>
-        ))}
-    </ul>
+type RowProps = {
+    heading: string;
+    period: string;
+    meta?: string;
+    title: string;
+    badge?: string;
+    children?: ReactNode;
+};
+
+/** One line of the track record: organisation and dates on the left, role on the right. */
+const Row = ({heading, period, meta, title, badge, children}: RowProps) => (
+    <li className="grid grid-cols-1 gap-gutter-sm py-gutter-lg md:grid-cols-12 md:gap-gutter-xl">
+        <div className="flex flex-col gap-1 md:col-span-4 lg:col-span-3">
+            <h3 className="font-headline text-title-lg text-on-surface">{heading}</h3>
+            <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums">
+                {period}{meta && ` · ${meta}`}
+            </span>
+        </div>
+        <div className="flex min-w-0 flex-col gap-1 md:col-span-8 lg:col-span-9">
+            <p className="flex flex-wrap items-center gap-gutter-sm">
+                <span className="font-label text-label-lg text-primary">{title}</span>
+                {badge && (
+                    <span className="rounded-full bg-secondary-soft px-2.5 py-0.5 font-mono text-mono-sm text-on-secondary-soft">{badge}</span>
+                )}
+            </p>
+            {children}
+        </div>
+    </li>
 );
 
-const COMPANIES = [...new Set(ROLES.map((role) => role.company))];
-const PRIMARY_TOOL_NAMES = new Set(["Java", "Python", "Spring Boot", "PostgreSQL", "Redis", "Apache Kafka", "Docker"]);
-const PRIMARY_TOOLS = ROLE_STACK.filter((tool) => PRIMARY_TOOL_NAMES.has(tool));
-const MORE_TOOLS = ROLE_STACK.filter((tool) => !PRIMARY_TOOL_NAMES.has(tool));
+type Panel = "contributions" | "tools";
+
+/** Two toggles on one line; the open panel uses the full width below them. */
+const RoleDetails = ({groups}: { groups: NonNullable<(typeof ROLES)[number]["groups"]> }) => {
+    const [open, setOpen] = useState<Panel | null>(null);
+    const id = useId();
+    const toggles: { panel: Panel; label: string }[] = [
+        {panel: "contributions", label: `Key contributions · ${groups.length} areas`},
+        {panel: "tools", label: `Tools used · ${ROLE_STACK.length}`},
+    ];
+
+    return (
+        <div className="mt-gutter-xs">
+            <div className="flex flex-wrap gap-x-gutter-lg">
+                {toggles.map(({panel, label}) => (
+                    <button
+                        key={panel}
+                        type="button"
+                        aria-expanded={open === panel}
+                        aria-controls={`${id}-${panel}`}
+                        onClick={() => setOpen(open === panel ? null : panel)}
+                        className="inline-flex min-h-11 items-center gap-1.5 font-label text-label-lg text-primary transition-colors duration-state-change hover:text-secondary"
+                    >
+                        {label}
+                        <ChevronDown
+                            size={18}
+                            className={`transition-transform duration-state-change ${open === panel ? "rotate-180" : ""}`}
+                            aria-hidden="true"
+                        />
+                    </button>
+                ))}
+            </div>
+
+            {open === "contributions" && (
+                <ol id={`${id}-contributions`} className="mt-gutter-sm grid gap-gutter-md lg:grid-cols-2">
+                    {groups.map((group, i) => (
+                        // Each area is its own card, so where one ends and the next begins is obvious.
+                        <li key={group.title} className="flex flex-col overflow-hidden rounded-lg border border-outline-subtle bg-surface">
+                            <div className="flex items-baseline gap-gutter-sm border-b border-outline-subtle bg-surface-subtle px-gutter-md py-gutter-sm">
+                                <span className="font-mono text-mono-sm text-secondary tabular-nums" aria-hidden="true">
+                                    {String(i + 1).padStart(2, "0")}
+                                </span>
+                                <h4 className="font-title text-title-md text-on-surface">{group.title}</h4>
+                            </div>
+                            <ul className="list-disc space-y-gutter-sm py-gutter-md pl-9 pr-gutter-md text-body-md text-on-surface-muted marker:text-secondary">
+                                {group.points.map((point) => <li key={point} className="pl-1"><Rich text={point}/></li>)}
+                            </ul>
+                        </li>
+                    ))}
+                </ol>
+            )}
+
+            {open === "tools" && (
+                <ul id={`${id}-tools`} className="mt-gutter-sm flex flex-wrap gap-gutter-xs" aria-label="Technologies used in this role">
+                    {ROLE_STACK.map((tech) => (
+                        <li key={tech} className="chip bg-primary-soft text-on-primary-soft">{tech}</li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    );
+};
 
 const Experience = () => (
     <Section
         id="experience"
+        eyebrow="Career"
         title="Experience"
         lede="Product features, integrations and backend improvements."
     >
-        <div className="space-y-4">
-            {COMPANIES.map((company) => {
-                const roles = ROLES.filter((role) => role.company === company);
-                const locations = [...new Set(roles.map((role) => role.location))].join(" · ");
+        <ol className="flex flex-col divide-y divide-outline-subtle border-y border-outline-subtle">
+            {ROLES.map((role) => (
+                <Row
+                    key={`${role.title}-${role.period}`}
+                    heading={role.company}
+                    period={role.period}
+                    meta={role.location}
+                    title={role.title}
+                    badge={role.period.includes("Present") ? "Current" : undefined}
+                >
+                    <p className="text-body-md text-on-surface-muted">{role.summary}</p>
+                    {role.points.length > 0 && (
+                        <ul className="mt-gutter-sm list-disc space-y-gutter-sm pl-4 text-body-md text-on-surface-muted marker:text-outline">
+                            {role.points.map((point) => <li key={point}><Rich text={point}/></li>)}
+                        </ul>
+                    )}
+                    {role.groups && <RoleDetails groups={role.groups}/>}
+                </Row>
+            ))}
 
-                return (
-                    <article key={company} className="card card-pad">
-                        <header className="flex items-center gap-3.5 border-b border-line pb-5">
-                            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line bg-subtle text-ink-2" aria-hidden="true">
-                                <Building2 size={22} strokeWidth={1.6}/>
-                            </span>
-                            <div className="min-w-0">
-                                <h3 className="text-[19px] font-semibold">{company}</h3>
-                                <p className="mt-1 text-[13px] text-ink-3">{locations}</p>
-                            </div>
-                        </header>
-
-                        <ol className="mt-5">
-                            {roles.map((role, index) => {
-                                const isCurrent = role.period.includes("Present");
-                                return (
-                                    <li key={`${role.title}-${role.period}`} className="relative pb-7 pl-6 last:pb-0">
-                                        {index < roles.length - 1 && (
-                                            <span className="absolute bottom-[-7px] left-[4px] top-3 w-px bg-line-strong" aria-hidden="true"/>
-                                        )}
-                                        <span
-                                            className={`absolute left-0 top-[7px] h-[9px] w-[9px] rounded-full ring-4 ring-surface ${isCurrent ? "bg-accent" : "bg-ink-3"}`}
-                                            aria-hidden="true"
-                                        />
-                                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                                            <h4 className="text-[17px] font-semibold leading-snug">{role.title}</h4>
-                                            {isCurrent && (
-                                                <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[12px] font-semibold text-accent-strong">
-                                                    Current
-                                                </span>
-                                            )}
-                                        </div>
-                                        <p className="mt-1 text-[13px] text-ink-3 tabular">{role.period}</p>
-                                        {role.summary && (
-                                            <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{role.summary}</p>
-                                        )}
-
-                                        {role.points.length > 0 && (
-                                            <ContributionList points={role.points}/>
-                                        )}
-
-                                        {role.groups && (
-                                            <div className="mt-6 space-y-7">
-                                                {role.groups.map((group) => (
-                                                    <div key={group.title}>
-                                                        <h5 className="text-[15px] font-semibold leading-snug text-ink">{group.title}</h5>
-                                                        <ContributionList points={group.points}/>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        )}
-
-                                        {role === ROLES[0] && (
-                                            <div className="mt-5 border-t border-line pt-4">
-                                                <p className="mb-2.5 text-[12px] font-medium text-ink-3">Tools used in this role</p>
-                                                <ul className="flex flex-wrap gap-1.5" aria-label="Selected technologies used in this role">
-                                                    {PRIMARY_TOOLS.map((tech) => <li key={tech} className="chip">{tech}</li>)}
-                                                </ul>
-                                                {MORE_TOOLS.length > 0 && (
-                                                    <details className="mt-3">
-                                                        <summary className="min-h-11 w-fit cursor-pointer py-2 text-[13px] font-medium text-accent marker:text-accent hover:underline">
-                                                            {MORE_TOOLS.length} more tools
-                                                        </summary>
-                                                        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Additional technologies used in this role">
-                                                            {MORE_TOOLS.map((tech) => <li key={tech} className="chip">{tech}</li>)}
-                                                        </ul>
-                                                    </details>
-                                                )}
-                                            </div>
-                                        )}
-                                    </li>
-                                );
-                            })}
-                        </ol>
-                    </article>
-                );
-            })}
-        </div>
-
-        <div className="card card-pad mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line bg-subtle text-ink-2" aria-hidden="true">
-                    <GraduationCap size={22} strokeWidth={1.6}/>
-                </span>
-                <div>
-                    <p className="text-[12px] font-medium text-ink-3">Education</p>
-                    <h3 className="mt-1 text-[16px] font-semibold">{EDUCATION.degree} · {EDUCATION.school}</h3>
-                    <p className="mt-1 text-[14px] text-ink-2">{EDUCATION.score}</p>
-                </div>
-            </div>
-            <p className="pl-[60px] text-[13px] text-ink-3 sm:pl-0">Graduated {EDUCATION.year}</p>
-        </div>
+            <Row heading={EDUCATION.school} period={EDUCATION.year} meta={EDUCATION.location} title={EDUCATION.degree}>
+                <p className="text-body-md text-on-surface-muted">{EDUCATION.score}</p>
+            </Row>
+        </ol>
     </Section>
 );
 

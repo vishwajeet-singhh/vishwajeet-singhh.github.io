@@ -50,17 +50,17 @@ const BarList = ({rows, label}: { rows: { name: string; count: number; icon?: Pl
                 const Icon = row.icon ? PLATFORM_ICONS[row.icon] : null;
                 return (
                     <li key={row.name} className="grid grid-cols-[minmax(0,140px)_1fr] items-center gap-3 sm:grid-cols-[170px_1fr]">
-                        <span className="flex min-w-0 items-center gap-2 text-[14px] text-ink-2">
+                        <span className="flex min-w-0 items-center gap-2 text-[14px] text-on-surface-muted">
                             {Icon && <Icon size={15}/>}
                             <span className="truncate">{row.name}</span>
                         </span>
                         <span className="flex items-center gap-2.5">
                             <span
-                                className="h-2.5 rounded-r-[4px] bg-accent"
+                                className="h-2.5 rounded-r-[4px] bg-primary"
                                 style={{width: `max(4px, calc((100% - 44px) * ${row.count / max}))`}}
                                 aria-hidden="true"
                             />
-                            <span className="text-[13px] font-semibold text-ink tabular">{row.count}</span>
+                            <span className="text-[13px] font-semibold text-on-surface tabular-nums">{row.count}</span>
                         </span>
                     </li>
                 );
@@ -83,6 +83,7 @@ const ProblemSolving = () => {
     return (
         <Section
             id="problem-solving"
+            eyebrow="Practice"
             title="Problem solving"
             lede={`Practice and contest activity on ${formatPlatformNames(platforms)}.`}
             aside={<StatsFreshness/>}
@@ -91,8 +92,8 @@ const ProblemSolving = () => {
                 {/* Overview */}
                 <div className="card grid sm:grid-cols-[1.15fr_1fr]">
                     <div className="card-pad">
-                        <p className="text-[14px] font-medium text-ink-2">Problems solved</p>
-                        <p className="mt-2 text-[48px] font-semibold leading-none tracking-[-0.025em] sm:text-[56px]">
+                        <p className="text-[14px] font-medium text-on-surface-muted">Problems solved</p>
+                        <p className="mt-2 font-display text-[48px] font-semibold leading-none tracking-[-0.025em] tabular-nums sm:text-[56px]">
                             {formatNumber(total)}
                         </p>
                         <div className="mt-8">
@@ -105,8 +106,8 @@ const ProblemSolving = () => {
                             />
                         </div>
                     </div>
-                    <div className="card-pad border-t border-line sm:border-l sm:border-t-0">
-                        <p className="text-[14px] font-medium text-ink-2">By platform</p>
+                    <div className="card-pad border-t border-outline-subtle sm:border-l sm:border-t-0">
+                        <p className="text-[14px] font-medium text-on-surface-muted">By platform</p>
                         <div className="mt-6">
                             <BarList rows={byPlatform} label="Problems solved per platform"/>
                         </div>
@@ -128,8 +129,8 @@ const ProblemSolving = () => {
                     <div className={`grid gap-6 ${topics.length > 0 && showLanguagesOrContests ? "xl:grid-cols-[1.2fr_1fr]" : ""}`}>
                         {topics.length > 0 && (
                             <div className="card card-pad">
-                                <h3 className="text-[18px] font-semibold">Topics</h3>
-                                <p className="mt-1 text-[14px] text-ink-3">
+                                <h3 className="font-headline text-title-lg">Topics</h3>
+                                <p className="mt-1 text-[14px] text-on-surface-muted">
                                     Problem tags from {formatPlatformNames(topicPlatforms)}. A problem can have more than one tag.
                                 </p>
                                 <div className="mt-6">
@@ -142,22 +143,22 @@ const ProblemSolving = () => {
                             <div className="card card-pad flex flex-col">
                                 {languages.length > 0 && (
                                     <>
-                                        <h3 className="text-[18px] font-semibold">Languages</h3>
-                                        <p className="mt-1 text-[14px] text-ink-3">Accepted LeetCode solutions by language.</p>
+                                        <h3 className="font-headline text-title-lg">Languages</h3>
+                                        <p className="mt-1 text-[14px] text-on-surface-muted">Accepted LeetCode solutions by language.</p>
                                         <ul className="mt-6 space-y-4">
                                             {languages.map((lang) => {
                                                 const share = lang.count / Math.max(1, languages.reduce((s, l) => s + l.count, 0));
                                                 return (
                                                     <li key={lang.name}>
                                                         <div className="flex items-baseline justify-between text-[14px]">
-                                                            <span className="text-ink-2">{lang.name}</span>
-                                                            <span className="font-semibold text-ink tabular">
+                                                            <span className="text-on-surface-muted">{lang.name}</span>
+                                                            <span className="font-semibold text-on-surface tabular-nums">
                                                                 {lang.count}
-                                                                <span className="ml-1.5 font-normal text-ink-3">{Math.round(share * 100)}%</span>
+                                                                <span className="ml-1.5 font-normal text-on-surface-muted">{Math.round(share * 100)}%</span>
                                                             </span>
                                                         </div>
-                                                        <div className="mt-2 h-1.5 rounded-full bg-subtle" aria-hidden="true">
-                                                            <div className="h-full rounded-full bg-accent" style={{width: `${Math.max(2, share * 100)}%`}}/>
+                                                        <div className="mt-2 h-1.5 rounded-full bg-surface-subtle" aria-hidden="true">
+                                                            <div className="h-full rounded-full bg-primary" style={{width: `${Math.max(2, share * 100)}%`}}/>
                                                         </div>
                                                     </li>
                                                 );
@@ -166,19 +167,19 @@ const ProblemSolving = () => {
                                     </>
                                 )}
                                 {totalContests > 0 && (
-                                    <div className={languages.length > 0 ? "mt-8 border-t border-line pt-6" : ""}>
+                                    <div className={languages.length > 0 ? "mt-8 border-t border-outline-subtle pt-6" : ""}>
                                         <p className="flex items-baseline justify-between">
-                                            <span className="text-[14px] font-medium text-ink-2">Rated contests</span>
-                                            <span className="text-[22px] font-semibold leading-none tracking-tight">{totalContests}</span>
+                                            <span className="text-[14px] font-medium text-on-surface-muted">Rated contests</span>
+                                            <span className="font-display text-[22px] font-semibold leading-none tracking-tight tabular-nums">{totalContests}</span>
                                         </p>
                                         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
                                             {contests.map(({id, count}) => {
                                                 const Icon = PLATFORM_ICONS[id];
                                                 return (
-                                                    <li key={id} className="flex items-center gap-1.5 text-[13px] text-ink-2">
+                                                    <li key={id} className="flex items-center gap-1.5 text-[13px] text-on-surface-muted">
                                                         <Icon size={13}/>
                                                         {PLATFORM_NAMES[id]}
-                                                        <span className="font-semibold text-ink tabular">{count}</span>
+                                                        <span className="font-semibold text-on-surface tabular-nums">{count}</span>
                                                     </li>
                                                 );
                                             })}

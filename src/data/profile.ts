@@ -6,6 +6,8 @@ export const PROFILE = {
     name: "Vishwajeet Pratap Singh",
     shortName: "Vishwajeet Singh",
     role: "Backend Developer",
+    // Mono tag under the name in the header.
+    focus: "Java · Spring Boot",
     company: "Maya Data Privacy",
     location: "India · Remote",
     email: "vishwajeet.sage@gmail.com",
@@ -35,7 +37,7 @@ export type Highlight = {
 };
 
 export const HIGHLIGHTS: Highlight[] = [
-    {value: "25+", label: "Production REST APIs", detail: "built and maintained"},
+    {value: "25+", label: " REST APIs", detail: "built and maintained"},
     {value: "~95%", label: "Shorter pipeline runtime", detail: "on datasets of 100k+ tables"},
     {value: "500+", label: "Users and B2B tenants", detail: "on the licensing service"},
 ];
@@ -57,11 +59,11 @@ export type Role = {
 
 export const ROLES: Role[] = [
     {
-        title: "Backend Developer",
+        title: "Software Engineer",
         company: "Maya Data Privacy",
         period: "Jan 2024 – Present",
         location: "Remote",
-        summary: "Backend Developer working on product features in a team of around 20 people.",
+        summary: "Working on backend product features in a team of around 20 people.",
         points: [],
         groups: [
             {
@@ -115,7 +117,7 @@ export const ROLES: Role[] = [
         ],
     },
     {
-        title: "Backend Developer Intern",
+        title: "Software Engineer Intern",
         company: "Maya Data Privacy",
         period: "Dec 2023",
         location: "Remote",
@@ -130,9 +132,10 @@ export const ROLE_STACK = [
 
 export const EDUCATION = {
     degree: "B.Tech",
-    school: "Techno India University, Kolkata",
+    school: "Techno India University",
+    location: "Kolkata",
     score: "CGPA 8.64 / 10",
-    year: "2023",
+    year: "Jul 2023",
 };
 
 export type StackGroup = {
@@ -144,11 +147,11 @@ export type StackGroup = {
 export const STACK: StackGroup[] = [
     {
         title: "Languages",
-        items: ["Java", "Python", "SQL", "Lua"],
+        items: ["Java", "Python", "SQL"],
     },
     {
         title: "Backend & APIs",
-        items: ["Spring Boot", "Spring Security", "Spring Data JPA", "Spring Batch", "Flask", "REST APIs", "Microservices", "Webhooks", "OAuth2", "JWT"],
+        items: ["Spring Boot", "Spring Security", "Spring Data JPA", "Spring Batch", "Flask", "REST APIs", "Microservices", "Webhooks", "OAuth2", "JWT", "RBAC"],
     },
     {
         title: "Data & messaging",
@@ -168,31 +171,104 @@ export const STACK: StackGroup[] = [
     },
 ];
 
-export const HELIX = {
-    name: "Helix",
-    tagline: "Self-hosted AI pull-request reviewer",
-    url: "https://github.com/vishwajeet-singhh/helix",
-    description:
-        "I built Helix to automate pull-request reviews on GitHub. It runs on your own infrastructure and is available as a public Docker image.",
-    usage: "Reduced PR review turnaround by 50% after deploying it across my GitHub organisation.",
-    points: [
-        "Verifies GitHub webhook signatures, returns 202 Accepted and processes reviews asynchronously.",
-        "Posts one review with a verdict and inline comments for warning and critical findings.",
-        "Connects through a GitHub App and uses a configurable local model served by Ollama.",
-    ],
-    stack: ["Java", "Spring Boot", "Maven", "Docker", "GitHub App", "Webhooks", "Ollama", "LLM", "Nginx", "GCP"],
+export type FlowNode = {
+    title: string;
+    note: string;
+    /** primary: the service itself; secondary: a store or model; plain: anything outside it. */
+    tone?: "primary" | "secondary" | "plain";
 };
 
-export const LEETVISE = {
-    name: "LeetVise",
-    tagline: "LeetCode revision and insights tool",
-    url: "https://github.com/vishwajeet-singhh/LeetVise",
-    description:
-        "I built LeetVise to organise revision of solved LeetCode problems and understand recurring mistakes. It runs locally, with problem, submission and revision history stored in an editable Excel workbook.",
-    points: [
-        "Schedules reviews through spaced repetition using Again, Hard, Good and Easy ratings, with insights into topic strengths and recurring errors.",
-        "Synchronises LeetCode data through REST and GraphQL APIs, with pagination, incremental updates, submission deduplication, request pacing and retry handling.",
-        "Uses Apache POI for Excel storage, with synchronised access, atomic file replacement and daily backups.",
-    ],
-    stack: ["Java 21", "Spring Boot", "Apache POI", "JavaScript", "Maven"],
+export type Project = {
+    id: string;
+    name: string;
+    tagline: string;
+    url: string;
+    /** Mono label above the diagram, e.g. "Self-hosted PR review". */
+    topology: string;
+    badge: string;
+    flow: FlowNode[];
+    flowCaption: string;
+    /** Measured outcome, shown after "Result:" on the card; omit when there is none. */
+    result?: string;
+    /** One-sentence card summary; the full description is in the case-study dialog. */
+    summary: string;
+    description: string[];
+    points: string[];
+    stack: string[];
+    /** How a project decides what to do next, shown in the case study. */
+    strategy?: Strategy;
 };
+
+export type Strategy = {
+    title: string;
+    steps: { label: string; value: string; detail: string; tone: "hard" | "medium" | "easy" | "primary" }[];
+    note: string;
+};
+
+export const PROJECTS: Project[] = [
+    // Same order as before: LeetVise is the featured project.
+    {
+        id: "leetvise",
+        name: "LeetVise",
+        tagline: "Spaced-repetition LeetCode revision",
+        url: "https://github.com/vishwajeet-singhh/LeetVise",
+        topology: "Local revision tool",
+        badge: "Runs locally",
+        flow: [
+            {title: "LeetCode", note: "REST + GraphQL APIs"},
+            {title: "LeetVise", note: "Sync, revision & insights", tone: "primary"},
+            {title: "Excel workbook", note: "History + daily backups", tone: "secondary"},
+        ],
+        flowCaption: "LeetVise syncs LeetCode history to a local Excel workbook, then uses it to schedule reviews and show insights.",
+        result: "Flags unrevised topics and what needs review",
+        summary: "Picks which solved problem to redo next, schedules the next review from how the re-solve went, and shows recurring mistakes.",
+        description: [
+            "I built LeetVise to organise revision of solved LeetCode problems and understand recurring mistakes. It runs locally, with problem, submission and revision history stored in an editable Excel workbook.",
+        ],
+        points: [
+            "Schedules reviews through spaced repetition: after each re-solve you rate it Again, Hard, Good or Easy, which sets the next review from tomorrow up to 180 days out.",
+            "Picks the next problem by weighted random choice: due problems are 3× likelier, and problems rated low, untouched for long or that took several failed attempts come up more often.",
+            "Shows topic strengths and weaknesses from accuracy, revision recall, freshness and difficulty, plus mistake patterns such as wrong answers, TLEs and runtime errors.",
+            "Synchronises LeetCode data through REST and GraphQL APIs, with pagination, incremental updates, submission deduplication, request pacing and retry handling.",
+            "Uses Apache POI for Excel storage, with synchronised access, atomic file replacement and daily backups.",
+        ],
+        stack: ["Java 21", "Spring Boot", "Apache POI", "JavaScript", "Maven"],
+        strategy: {
+            title: "Revision strategy · spaced repetition",
+            steps: [
+                {label: "Again", value: "1 day", detail: "restart", tone: "hard"},
+                {label: "Hard", value: "×1.2", detail: "min 3 days", tone: "medium"},
+                {label: "Good", value: "×2", detail: "min 7 days", tone: "easy"},
+                {label: "Easy", value: "×3", detail: "min 14 days", tone: "primary"},
+            ],
+            note: "Next review = last interval × rating, capped at 180 days. Unrevised problems fall due a week after solving.",
+        },
+    },
+    {
+        id: "helix",
+        name: "Helix",
+        tagline: "Self-hosted AI pull-request reviewer",
+        url: "https://github.com/vishwajeet-singhh/helix",
+        topology: "Self-hosted PR review",
+        badge: "Public Docker image",
+        flow: [
+            {title: "GitHub", note: "pull_request webhook"},
+            {title: "Helix", note: "Async review service", tone: "primary"},
+            {title: "Ollama", note: "Local model inference", tone: "secondary"},
+            {title: "PR review", note: "Verdict + inline comments"},
+        ],
+        flowCaption: "Reviews run through a local Ollama model on your server.",
+        result: "Reduced PR review turnaround by 50%",
+        summary: "Automates pull-request reviews on GitHub. Runs on your own infrastructure and is available as a public Docker image.",
+        description: [
+            "I built Helix to automate pull-request reviews on GitHub. It runs on your own infrastructure and is available as a public Docker image.",
+            "Reduced PR review turnaround by 50% after deploying it across my GitHub organisation.",
+        ],
+        points: [
+            "Verifies GitHub webhook signatures, returns 202 Accepted and processes reviews asynchronously.",
+            "Posts one review with a verdict and inline comments for warning and critical findings.",
+            "Connects through a GitHub App and uses a configurable local model served by Ollama.",
+        ],
+        stack: ["Java", "Spring Boot", "Maven", "Docker", "GitHub App", "Webhooks", "Ollama", "LLM", "Nginx", "GCP"],
+    },
+];

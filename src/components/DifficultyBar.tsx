@@ -15,7 +15,7 @@ export const DifficultyBar = ({solved, height = 10}: { solved: SolvedBreakdown; 
     return (
         <div className="flex w-full gap-[2px] overflow-hidden rounded-full bg-surface" style={{height}} aria-hidden="true">
             {total === 0 ? (
-                <div className="h-full w-full rounded-full bg-subtle"/>
+                <div className="h-full w-full rounded-full bg-surface-subtle"/>
             ) : (
                 parts.map((d) => (
                     <div
@@ -45,11 +45,11 @@ export const DifficultyLegend = ({solved, showPercent = false, inline = false, c
             {DIFFICULTIES.map((d) => (
                 <div key={d.id} className="flex items-center gap-2">
                     <span className={`h-2 w-2 shrink-0 rounded-full ${FILL[d.id]}`} aria-hidden="true"/>
-                    <dt className="text-[13px] text-ink-2">{d.label}</dt>
-                    <dd className={`${inline ? "ml-1" : "ml-auto"} text-[13px] font-semibold text-ink tabular`}>
+                    <dt className="text-[13px] text-on-surface-muted">{d.label}</dt>
+                    <dd className={`${inline ? "ml-1" : "ml-auto"} text-[13px] font-semibold text-on-surface tabular-nums`}>
                         {solved[d.id]}
                         {showPercent && (
-                            <span className="ml-1.5 font-normal text-ink-3">{pct(solved[d.id], total)}%</span>
+                            <span className="ml-1.5 font-normal text-on-surface-muted">{pct(solved[d.id], total)}%</span>
                         )}
                     </dd>
                 </div>
