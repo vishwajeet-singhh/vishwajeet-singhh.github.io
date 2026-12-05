@@ -9,7 +9,7 @@ const StatsFreshness = () => {
 
     return (
         <p
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-[12.5px] text-ink-3"
+            className="inline-flex h-9 items-center gap-2 rounded-full border border-outline-subtle bg-surface px-3.5 text-[12.5px] text-on-surface-muted"
             aria-live="polite"
         >
             <RefreshCw

@@ -43,13 +43,13 @@ const Sparkline = ({points, height = 36, label}: SparklineProps) => {
                 <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className="block">
                     <defs>
                         <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-                            <stop offset="0%" stopColor="rgb(var(--accent))" stopOpacity="0.16"/>
-                            <stop offset="100%" stopColor="rgb(var(--accent))" stopOpacity="0"/>
+                            <stop offset="0%" stopColor="#3D63B0" stopOpacity="0.16"/>
+                            <stop offset="100%" stopColor="#3D63B0" stopOpacity="0"/>
                         </linearGradient>
                     </defs>
                     <path d={area} fill={`url(#${gradientId})`}/>
-                    <path d={line} fill="none" stroke="rgb(var(--accent))" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"/>
-                    <circle cx={x(points.length - 1)} cy={y(last.rating)} r={4} fill="rgb(var(--accent))" stroke="rgb(var(--surface))" strokeWidth={2}/>
+                    <path d={line} fill="none" stroke="#3D63B0" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx={x(points.length - 1)} cy={y(last.rating)} r={4} fill="#3D63B0" stroke="#FFFFFF" strokeWidth={2}/>
                 </svg>
             )}
         </div>

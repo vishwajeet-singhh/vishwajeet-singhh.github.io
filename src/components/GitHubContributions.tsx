@@ -25,15 +25,15 @@ const GitHubContributions = () => {
     ];
 
     return (
-        <Section id="github-contributions" title="GitHub contributions">
+        <Section id="github-contributions" eyebrow="Activity" title="GitHub contributions" tone="subtle">
             <div className="card card-pad">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                        <p className="text-[14px] text-ink-3">
+                        <p className="text-[14px] text-on-surface-muted">
                             {allTime.since ? `All time, since ${allTime.since}` : "Last 12 months"}
                         </p>
                     </div>
-                    <a href={github.url} target="_blank" rel="noopener noreferrer" className="btn-secondary h-9 self-start">
+                    <a href={github.url} target="_blank" rel="noopener noreferrer" className="btn-secondary min-h-10 self-start py-2">
                         <GitHubIcon size={15}/>@{github.handle}
                         <ArrowUpRight size={15} aria-hidden="true"/>
                     </a>
@@ -42,8 +42,8 @@ const GitHubContributions = () => {
                 <dl className="mt-6 flex flex-wrap gap-x-12 gap-y-5">
                     {figures.map((f) => (
                         <div key={f.label} className="flex flex-col-reverse">
-                            <dt className="mt-2 text-[14px] text-ink-3">{f.label}</dt>
-                            <dd className="text-[36px] font-semibold leading-none tracking-[-0.025em] sm:text-[44px]">
+                            <dt className="mt-2 text-[14px] text-on-surface-muted">{f.label}</dt>
+                            <dd className="font-display text-[36px] font-semibold leading-none tracking-[-0.025em] tabular-nums sm:text-[44px]">
                                 {f.value}
                             </dd>
                         </div>
@@ -51,14 +51,14 @@ const GitHubContributions = () => {
                 </dl>
 
                 {github.allTime && (
-                    <p className="mt-6 border-t border-line pt-4 text-[14px] text-ink-3">
+                    <p className="mt-6 border-t border-outline-subtle pt-4 text-[14px] text-on-surface-muted">
                         Last 12 months:{" "}
                         <span className="whitespace-nowrap">
-                            <span className="font-semibold text-ink">{formatNumber(stats.total)}</span> contributions
+                            <span className="font-semibold text-on-surface">{formatNumber(stats.total)}</span> contributions
                         </span>
-                        <span className="mx-2 text-line-strong">·</span>
+                        <span className="mx-2 text-outline">·</span>
                         <span className="whitespace-nowrap">
-                            <span className="font-semibold text-ink">{formatNumber(stats.activeDays)}</span> active days
+                            <span className="font-semibold text-on-surface">{formatNumber(stats.activeDays)}</span> active days
                         </span>
                     </p>
                 )}

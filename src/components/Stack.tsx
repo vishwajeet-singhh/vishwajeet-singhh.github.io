@@ -11,28 +11,34 @@ const GROUP_ICONS: Record<string, LucideIcon> = {
     "Backend concepts": Workflow,
 };
 
+// Chip washes rotate cobalt → teal → slate, as in the design's four skill cards.
+const CHIP_TONES = [
+    {chip: "bg-primary-soft text-on-primary-soft", icon: "text-primary"},
+    {chip: "bg-secondary-soft text-on-secondary-soft", icon: "text-secondary"},
+    {chip: "bg-surface-container text-on-surface", icon: "text-primary"},
+];
+
 const Stack = () => (
     <Section
         id="skills"
+        eyebrow="Technical stack"
         title="Technical skills"
         lede="Technologies and concepts I've used in product development and personal projects."
+        tone="subtle"
     >
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2 lg:grid-cols-3">
             {STACK.map((group, index) => {
                 const Icon = GROUP_ICONS[group.title] ?? Wrench;
-                const spansRow = STACK.length % 2 === 1 && index === STACK.length - 1;
-
+                const tone = CHIP_TONES[index % CHIP_TONES.length];
                 return (
-                    <article key={group.title} className={`card card-pad min-w-0 ${spansRow ? "sm:col-span-2" : ""}`}>
-                        <div className="mb-4 flex items-center gap-3">
-                            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent" aria-hidden="true">
-                                <Icon size={18} strokeWidth={1.7}/>
-                            </span>
-                            <h3 className="text-[15px] font-semibold leading-snug">{group.title}</h3>
-                        </div>
-                        <ul className="flex flex-wrap gap-2" aria-label={group.title}>
+                    <article key={group.title} className="card card-pad flex h-full flex-col gap-gutter-md">
+                        <header className="flex items-center justify-between gap-gutter-sm">
+                            <h3 className="font-headline text-title-lg text-on-surface">{group.title}</h3>
+                            <Icon size={22} className={`shrink-0 ${tone.icon}`} aria-hidden="true"/>
+                        </header>
+                        <ul className="flex flex-wrap gap-gutter-xs" aria-label={group.title}>
                             {group.items.map((item) => (
-                                <li key={item} className="chip text-[13px]">{item}</li>
+                                <li key={item} className={`chip ${tone.chip}`}>{item}</li>
                             ))}
                         </ul>
                     </article>

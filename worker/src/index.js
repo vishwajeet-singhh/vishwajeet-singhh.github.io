@@ -132,7 +132,7 @@ function toSnapshot(rows) {
     return {generatedAt: new Date(newest).toISOString(), timeZone: TIME_ZONE, platforms, github};
 }
 
-const BOOKKEEPING = ["index", "joinYear", "years"];
+const BOOKKEEPING = ["index", "joinYear", "years", "yearsCheckedAt"];
 
 /** Drops incremental bookkeeping that the site doesn't need. */
 const publicSource = (data) =>

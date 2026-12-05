@@ -21,6 +21,7 @@ const DAY_LABELS = [
 
 const GUTTER_X = 30; // weekday labels
 const GUTTER_Y = 20; // month labels
+const GUTTER_END = 14; // room for a month label that starts in the last column
 const MIN_PITCH = 13;
 const MAX_PITCH = 22;
 const GAP = 3;
@@ -44,7 +45,7 @@ const Heatmap = ({calendar, end, weeks = 53, unit, describeDay, label}: HeatmapP
         const el = scrollRef.current;
         if (!el) return;
         const fit = () => {
-            const available = el.clientWidth - GUTTER_X;
+            const available = el.clientWidth - GUTTER_X - GUTTER_END;
             setPitch(Math.max(MIN_PITCH, Math.min(MAX_PITCH, available / weeks)));
         };
         fit();
@@ -60,7 +61,7 @@ const Heatmap = ({calendar, end, weeks = 53, unit, describeDay, label}: HeatmapP
     }, [pitch]);
 
     const size = pitch - GAP;
-    const width = GUTTER_X + weeks * pitch;
+    const width = GUTTER_X + weeks * pitch + GUTTER_END;
     const height = GUTTER_Y + 7 * pitch;
 
     const showTooltip = (cell: HeatCell, target: SVGRectElement) => {
@@ -90,7 +91,7 @@ const Heatmap = ({calendar, end, weeks = 53, unit, describeDay, label}: HeatmapP
                             key={`${m.week}-${m.label}`}
                             x={GUTTER_X + m.week * pitch}
                             y={12}
-                            className="fill-ink-3 font-mono text-[11px]"
+                            className="fill-on-surface-muted font-mono text-[11px]"
                         >
                             {m.label}
                         </text>
@@ -101,7 +102,7 @@ const Heatmap = ({calendar, end, weeks = 53, unit, describeDay, label}: HeatmapP
                             x={0}
                             y={GUTTER_Y + d.weekday * pitch + size / 2}
                             dominantBaseline="central"
-                            className="fill-ink-3 font-mono text-[11px]"
+                            className="fill-on-surface-muted font-mono text-[11px]"
                         >
                             {d.label}
                         </text>
@@ -119,7 +120,7 @@ const Heatmap = ({calendar, end, weeks = 53, unit, describeDay, label}: HeatmapP
                                 height={size}
                                 rx={Math.min(4, size / 4)}
                                 fill={`var(--heat-${level})`}
-                                stroke={isHovered ? "rgb(var(--ink))" : "none"}
+                                stroke={isHovered ? "#0F172A" : "none"}
                                 strokeWidth={isHovered ? 1.5 : 0}
                                 onPointerEnter={(e) => showTooltip(cell, e.currentTarget)}
                             />
@@ -131,16 +132,16 @@ const Heatmap = ({calendar, end, weeks = 53, unit, describeDay, label}: HeatmapP
             {hover && (
                 <div
                     role="tooltip"
-                    className="pointer-events-none absolute z-20 w-max max-w-[240px] -translate-x-1/2 -translate-y-full rounded-lg border border-line bg-surface px-3 py-2 text-left shadow-lift"
+                    className="pointer-events-none absolute z-20 w-max max-w-[240px] -translate-x-1/2 -translate-y-full rounded-lg border border-outline-subtle bg-surface px-3 py-2 text-left shadow-tooltip"
                     style={{
                         left: Math.max(90, Math.min(hover.x, (scrollRef.current?.clientWidth ?? 0) - 90)),
                         top: hover.y - 8,
                     }}
                 >
-                    <div className="text-[13px] font-semibold text-ink tabular">
+                    <div className="text-[13px] font-semibold text-on-surface tabular-nums">
                         {hoverCount ? plural(hoverCount, unit) : `No ${unit}s`}
                     </div>
-                    <div className="font-mono text-[11px] text-ink-3">
+                    <div className="font-mono text-[11px] text-on-surface-muted">
                         {hover.cell.date.toLocaleDateString("en-GB", {
                             weekday: "short",
                             day: "numeric",
@@ -152,7 +153,7 @@ const Heatmap = ({calendar, end, weeks = 53, unit, describeDay, label}: HeatmapP
                 </div>
             )}
 
-            <div className="mt-3 flex items-center justify-end gap-1.5 font-mono text-[11px] text-ink-3" aria-hidden="true">
+            <div className="mt-3 flex items-center justify-end gap-1.5 font-mono text-[11px] text-on-surface-muted" aria-hidden="true">
                 <span className="mr-1">Less</span>
                 {[0, 1, 2, 3, 4, 5].map((level) => (
                     <span

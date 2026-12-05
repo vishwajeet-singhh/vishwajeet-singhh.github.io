@@ -83,32 +83,32 @@ const PlatformCard = ({id}: { id: PlatformId }) => {
     return (
         <article className="card card-pad flex flex-col">
             <header className="flex items-center gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-surface">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-outline-subtle bg-surface">
                     <Icon size={22}/>
                 </span>
                 <div className="min-w-0">
-                    <h3 className="text-[16px] font-semibold">
+                    <h3 className="font-headline text-title-md">
                         <a
                             href={platform.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group inline-flex items-center gap-1 hover:text-accent"
+                            className="group inline-flex items-center gap-1 hover:text-primary"
                         >
                             {PLATFORM_NAMES[id]}
                             <ArrowUpRight
                                 size={14}
-                                className="text-ink-3 transition-colors group-hover:text-accent"
+                                className="text-on-surface-muted transition-colors group-hover:text-primary"
                                 aria-hidden="true"
                             />
                         </a>
                     </h3>
-                    <p className="truncate font-mono text-[12px] text-ink-3">@{platform.handle}</p>
+                    <p className="truncate font-mono text-[12px] text-on-surface-muted">@{platform.handle}</p>
                 </div>
             </header>
 
             <p className="mt-6 flex items-baseline gap-2">
-                <span className="text-[40px] font-semibold leading-none tracking-[-0.02em]">{formatNumber(platform.total)}</span>
-                <span className="text-[14px] text-ink-3">solved</span>
+                <span className="font-display text-[40px] font-semibold leading-none tracking-[-0.02em] tabular-nums">{formatNumber(platform.total)}</span>
+                <span className="text-[14px] text-on-surface-muted">solved</span>
             </p>
 
             <div className="mt-4">
@@ -118,11 +118,11 @@ const PlatformCard = ({id}: { id: PlatformId }) => {
 
             {rating && (
                 <div className="pt-6">
-                    <div className="border-t border-line pt-4">
+                    <div className="border-t border-outline-subtle pt-4">
                         <div className="flex h-6 items-center justify-between gap-3">
-                            <p className="text-[13px] text-ink-3">{rating.label}</p>
+                            <p className="text-[13px] text-on-surface-muted">{rating.label}</p>
                             {rating.badge && (
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2 py-0.5 text-[12px] font-medium text-ink-2">
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-outline-subtle px-2 py-0.5 text-[12px] font-medium text-on-surface-muted">
                                     <span
                                         className="h-1.5 w-1.5 rounded-full"
                                         style={{background: rating.badge.color}}
@@ -132,7 +132,7 @@ const PlatformCard = ({id}: { id: PlatformId }) => {
                                 </span>
                             )}
                         </div>
-                        <p className="mt-1 text-[22px] font-semibold leading-tight tracking-[-0.02em]">{rating.value}</p>
+                        <p className="mt-1 font-display text-[22px] font-semibold leading-tight tracking-[-0.02em] tabular-nums">{rating.value}</p>
                         {rating.history && rating.history.length > 1 && (
                             <div className="mt-3">
                                 <Sparkline
@@ -143,7 +143,7 @@ const PlatformCard = ({id}: { id: PlatformId }) => {
                             </div>
                         )}
                         {rating.notes.length > 0 && (
-                            <p className="mt-2 text-[13px] text-ink-3">{rating.notes.join(" · ")}</p>
+                            <p className="mt-2 text-[13px] text-on-surface-muted">{rating.notes.join(" · ")}</p>
                         )}
                     </div>
                 </div>

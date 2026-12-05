@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useState} from "react";
-import {ArrowUpRight, Mail, Menu, X} from "lucide-react";
+import {FileText, Menu, X} from "lucide-react";
 import {GitHubIcon, LinkedInIcon} from "@/components/icons";
 import {SHOW_PROBLEM_SOLVING} from "@/data/features";
 import {PROFILE} from "@/data/profile";
@@ -7,12 +7,12 @@ import {useStats} from "@/lib/live-stats";
 
 const NAV_ITEMS = [
     {id: "about", label: "About"},
+    {id: "work", label: "Work"},
+    {id: "experience", label: "Experience"},
+    {id: "skills", label: "Skills"},
     // Shown only when the section is (see src/data/features.ts).
     ...(SHOW_PROBLEM_SOLVING ? [{id: "problem-solving", label: "Problem solving"}] : []),
     {id: "github-contributions", label: "GitHub"},
-    {id: "skills", label: "Skills"},
-    {id: "experience", label: "Experience"},
-    {id: "open-source", label: "Projects"},
     {id: "contact", label: "Contact"},
 ];
 
@@ -53,16 +53,8 @@ const SiteHeader = () => {
         [stats.github],
     );
     const ids = useMemo(() => navItems.map((item) => item.id), [navItems]);
-    const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);
     const active = useActiveSection(ids);
-
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 8);
-        onScroll();
-        window.addEventListener("scroll", onScroll, {passive: true});
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
 
     useEffect(() => {
         if (!open) return;
@@ -72,24 +64,20 @@ const SiteHeader = () => {
     }, [open]);
 
     return (
-        <header
-            className={`sticky top-0 z-40 border-b transition-[background-color,border-color] duration-200 ${
-                scrolled || open ? "border-line bg-surface shadow-sm" : "border-line bg-surface"
-            }`}
-        >
-            <div className="page-container flex h-[var(--header-h)] items-center justify-between gap-4">
-                <a href="#top" className="flex items-center gap-3 justify-self-start" aria-label={`${PROFILE.name}, back to top`}>
-                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-accent text-[13px] font-semibold tracking-[0.02em] text-white">
+        <header className="sticky top-0 z-40 border-b border-outline-subtle bg-surface">
+            <div className="page-container flex h-[var(--header-h)] items-center justify-between gap-gutter-md">
+                <a href="#top" className="flex min-w-0 items-center gap-gutter-sm rounded-md" aria-label={`${PROFILE.name}, back to top`}>
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary font-mono text-mono-md text-on-primary" aria-hidden="true">
                         VS
                     </span>
-                    <span className="leading-tight">
-                        <span className="block text-[15px] font-semibold tracking-[-0.01em] text-ink">{PROFILE.shortName}</span>
-                        <span className="hidden text-[12px] text-ink-3 sm:block">{PROFILE.role}</span>
+                    <span className="flex min-w-0 flex-col">
+                        <span className="truncate font-headline text-title-md text-on-surface">{PROFILE.shortName}</span>
+                        <span className="truncate font-mono text-mono-sm text-secondary">{PROFILE.focus}</span>
                     </span>
                 </a>
 
-                <nav aria-label="Primary" className="hidden xl:block">
-                    <ul className="flex items-center gap-0.5">
+                <nav aria-label="Primary" className="hidden lg:block">
+                    <ul className="flex items-center gap-gutter-lg">
                         {navItems.map((item) => {
                             const isActive = active === item.id;
                             return (
@@ -97,8 +85,8 @@ const SiteHeader = () => {
                                     <a
                                         href={`#${item.id}`}
                                         aria-current={isActive ? "true" : undefined}
-                                        className={`flex h-10 items-center rounded-md px-2.5 text-[13px] font-medium transition-colors ${
-                                            isActive ? "bg-accent-soft text-accent" : "text-ink-3 hover:bg-subtle hover:text-ink"
+                                        className={`font-label text-label-lg transition-colors duration-state-change hover:text-primary ${
+                                            isActive ? "text-primary" : "text-on-surface-muted"
                                         }`}
                                     >
                                         {item.label}
@@ -109,68 +97,58 @@ const SiteHeader = () => {
                     </ul>
                 </nav>
 
-                <div className="flex shrink-0 items-center gap-1.5 justify-self-end">
+                <div className="flex shrink-0 items-center gap-gutter-sm">
                     <a
-                        href={PROFILE.githubUrl}
+                        href={PROFILE.resumeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hidden h-9 w-9 place-items-center rounded-lg text-ink-2 transition-colors hover:bg-subtle hover:text-ink sm:grid xl:hidden"
-                        aria-label="GitHub"
+                        className="btn-secondary h-10 min-h-10 w-10 px-0 py-0 sm:w-auto sm:px-5"
                     >
-                        <GitHubIcon size={18}/>
-                    </a>
-                    <a
-                        href={PROFILE.linkedinUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hidden h-9 w-9 place-items-center rounded-lg text-ink-2 transition-colors hover:bg-subtle hover:text-ink sm:grid xl:hidden"
-                        aria-label="LinkedIn"
-                    >
-                        <LinkedInIcon size={17}/>
-                    </a>
-                    <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary ml-1.5 hidden min-h-9 px-3.5 py-1.5 sm:inline-flex">
-                        Résumé
-                        <ArrowUpRight size={15} aria-hidden="true"/>
-                    </a>
-                    <a href="#contact" onClick={() => setOpen(false)} className="btn-primary ml-1.5 hidden min-h-9 px-3.5 py-1.5 md:inline-flex">
-                        <Mail size={15} aria-hidden="true"/>Contact
+                        <FileText size={18} aria-hidden="true"/>
+                        {/* Icon-only on phones so the name in the header stays readable. */}
+                        <span className="sr-only sm:not-sr-only">Résumé</span>
+                        <span className="sr-only">(opens in a new tab)</span>
                     </a>
                     <button
                         type="button"
-                        className="btn-icon ml-1.5 h-11 w-11 xl:hidden"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-outline-subtle text-on-surface transition-colors duration-state-change hover:bg-surface-subtle lg:hidden"
                         aria-expanded={open}
                         aria-controls="mobile-nav"
-                        aria-label={open ? "Close menu" : "Open menu"}
+                        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
                         onClick={() => setOpen((v) => !v)}
                     >
-                        {open ? <X size={18}/> : <Menu size={18}/>}
+                        {open ? <X size={20} aria-hidden="true"/> : <Menu size={20} aria-hidden="true"/>}
                     </button>
                 </div>
             </div>
 
             {open && (
-                <nav id="mobile-nav" aria-label="Primary" className="max-h-[calc(100dvh-var(--header-h))] overflow-y-auto border-t border-line xl:hidden">
-                    <ul className="page-container py-2">
+                <nav
+                    id="mobile-nav"
+                    aria-label="Mobile"
+                    className="max-h-[calc(100dvh-var(--header-h))] overflow-y-auto border-t border-outline-subtle bg-surface lg:hidden"
+                >
+                    <ul className="page-container flex flex-col gap-gutter-xs py-gutter-md">
                         {navItems.map((item) => (
-                            <li key={item.id} className="border-b border-line">
+                            <li key={item.id}>
                                 <a
                                     href={`#${item.id}`}
                                     onClick={() => setOpen(false)}
                                     aria-current={active === item.id ? "true" : undefined}
-                                    className={`flex h-12 items-center text-[16px] font-medium ${
-                                        active === item.id ? "text-ink" : "text-ink-2"
+                                    className={`flex min-h-11 items-center font-label text-label-lg hover:text-primary ${
+                                        active === item.id ? "text-primary" : "text-on-surface-muted"
                                     }`}
                                 >
                                     {item.label}
                                 </a>
                             </li>
                         ))}
-                        <li className="flex gap-6 pb-2 pt-4 sm:hidden">
-                            <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[15px] text-ink-2">
-                                <GitHubIcon size={17}/>GitHub
+                        <li className="mt-gutter-sm flex gap-gutter-lg border-t border-outline-subtle pt-gutter-md">
+                            <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" className="text-link min-h-11">
+                                <GitHubIcon size={16} className="text-secondary"/>GitHub
                             </a>
-                            <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[15px] text-ink-2">
-                                <LinkedInIcon size={16}/>LinkedIn
+                            <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-link min-h-11">
+                                <LinkedInIcon size={16} className="text-secondary"/>LinkedIn
                             </a>
                         </li>
                     </ul>
