@@ -41,11 +41,11 @@ const Contact = () => {
     ];
 
     return (
-        <section id="contact" aria-labelledby="contact-title" className="page-container py-16 md:py-section">
-            <div className="flex flex-col gap-gutter-xl rounded-xl border border-outline bg-primary-soft p-gutter-lg md:p-12">
+        <section id="contact" aria-labelledby="contact-title" className="page-container pb-16 pt-16 md:pb-section md:pt-section">
+            <div className="card flex flex-col gap-gutter-xl p-gutter-lg md:p-12">
                 <div className="flex flex-col justify-between gap-gutter-xl lg:flex-row lg:items-center">
                     <div className="flex max-w-xl flex-col gap-gutter-sm">
-                        <span className="font-mono text-mono-sm uppercase text-on-primary-soft">Get in touch</span>
+                        <span className="eyebrow">Get in touch</span>
                         <h2 id="contact-title" className="section-title">Have a backend role or project in mind?</h2>
                         <p className="text-body-lg text-on-surface-muted">
                             Email is the best way to reach me. Let’s talk.
@@ -61,8 +61,8 @@ const Contact = () => {
                     </div>
                 </div>
 
-                <div className="flex flex-col gap-gutter-md border-t border-outline pt-gutter-lg sm:flex-row sm:items-center sm:justify-between">
-                    <a href={`mailto:${PROFILE.email}`} className="break-all font-mono text-mono-md text-on-surface transition-colors duration-state-change hover:text-primary">
+                <div className="flex flex-col gap-gutter-md border-t border-outline-subtle pt-gutter-lg sm:flex-row sm:items-center sm:justify-between">
+                    <a href={`mailto:${PROFILE.email}`} className="inline-flex min-h-11 items-center break-all font-mono text-mono-md text-on-surface transition-colors duration-state-change hover:text-primary">
                         {PROFILE.email}
                     </a>
                     <nav aria-label="Profiles">

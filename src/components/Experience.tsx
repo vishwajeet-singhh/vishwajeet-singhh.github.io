@@ -31,7 +31,7 @@ type RowProps = {
 const Row = ({heading, period, meta, title, badge, children}: RowProps) => (
     <li className="grid grid-cols-1 gap-gutter-sm py-gutter-lg md:grid-cols-12 md:gap-gutter-xl">
         <div className="flex flex-col gap-1 md:col-span-4 lg:col-span-3">
-            <h3 className="font-headline text-title-lg text-on-surface">{heading}</h3>
+            <h3 className="font-display text-title-lg text-on-surface">{heading}</h3>
             <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums">
                 {period}{meta && ` · ${meta}`}
             </span>
@@ -40,7 +40,7 @@ const Row = ({heading, period, meta, title, badge, children}: RowProps) => (
             <p className="flex flex-wrap items-center gap-gutter-sm">
                 <span className="font-label text-label-lg text-primary">{title}</span>
                 {badge && (
-                    <span className="rounded-full bg-secondary-soft px-2.5 py-0.5 font-mono text-mono-sm text-on-secondary-soft">{badge}</span>
+                    <span className="status-badge py-1">{badge}</span>
                 )}
             </p>
             {children}
@@ -51,11 +51,11 @@ const Row = ({heading, period, meta, title, badge, children}: RowProps) => (
 type Panel = "contributions" | "tools";
 
 /** Two toggles on one line; the open panel uses the full width below them. */
-const RoleDetails = ({groups}: { groups: NonNullable<(typeof ROLES)[number]["groups"]> }) => {
+const RoleDetails = ({points}: { points: string[] }) => {
     const [open, setOpen] = useState<Panel | null>(null);
     const id = useId();
     const toggles: { panel: Panel; label: string }[] = [
-        {panel: "contributions", label: `Key contributions · ${groups.length} areas`},
+        {panel: "contributions", label: `Key contributions · ${points.length}`},
         {panel: "tools", label: `Tools used · ${ROLE_STACK.length}`},
     ];
 
@@ -82,22 +82,9 @@ const RoleDetails = ({groups}: { groups: NonNullable<(typeof ROLES)[number]["gro
             </div>
 
             {open === "contributions" && (
-                <ol id={`${id}-contributions`} className="mt-gutter-sm grid gap-gutter-md lg:grid-cols-2">
-                    {groups.map((group, i) => (
-                        // Each area is its own card, so where one ends and the next begins is obvious.
-                        <li key={group.title} className="flex flex-col overflow-hidden rounded-lg border border-outline-subtle bg-surface">
-                            <div className="flex items-baseline gap-gutter-sm border-b border-outline-subtle bg-surface-subtle px-gutter-md py-gutter-sm">
-                                <span className="font-mono text-mono-sm text-secondary tabular-nums" aria-hidden="true">
-                                    {String(i + 1).padStart(2, "0")}
-                                </span>
-                                <h4 className="font-title text-title-md text-on-surface">{group.title}</h4>
-                            </div>
-                            <ul className="list-disc space-y-gutter-sm py-gutter-md pl-9 pr-gutter-md text-body-md text-on-surface-muted marker:text-secondary">
-                                {group.points.map((point) => <li key={point} className="pl-1"><Rich text={point}/></li>)}
-                            </ul>
-                        </li>
-                    ))}
-                </ol>
+                <ul id={`${id}-contributions`} className="mt-gutter-sm list-disc space-y-gutter-sm pl-5 text-body-md text-on-surface-muted marker:text-secondary">
+                    {points.map((point) => <li key={point} className="pl-1"><Rich text={point}/></li>)}
+                </ul>
             )}
 
             {open === "tools" && (
@@ -118,7 +105,7 @@ const Experience = () => (
         title="Experience"
         lede="Product features, integrations and backend improvements."
     >
-        <ol className="flex flex-col divide-y divide-outline-subtle border-y border-outline-subtle">
+        <ol className="card flex flex-col divide-y divide-outline-subtle px-gutter-lg md:px-gutter-xl">
             {ROLES.map((role) => (
                 <Row
                     key={`${role.title}-${role.period}`}
@@ -129,12 +116,7 @@ const Experience = () => (
                     badge={role.period.includes("Present") ? "Current" : undefined}
                 >
                     <p className="text-body-md text-on-surface-muted">{role.summary}</p>
-                    {role.points.length > 0 && (
-                        <ul className="mt-gutter-sm list-disc space-y-gutter-sm pl-4 text-body-md text-on-surface-muted marker:text-outline">
-                            {role.points.map((point) => <li key={point}><Rich text={point}/></li>)}
-                        </ul>
-                    )}
-                    {role.groups && <RoleDetails groups={role.groups}/>}
+                    {role.points.length > 0 && <RoleDetails points={role.points}/>}
                 </Row>
             ))}
 

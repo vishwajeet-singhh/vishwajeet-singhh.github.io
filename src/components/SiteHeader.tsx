@@ -66,18 +66,19 @@ const SiteHeader = () => {
     return (
         <header className="sticky top-0 z-40 border-b border-outline-subtle bg-surface">
             <div className="page-container flex h-[var(--header-h)] items-center justify-between gap-gutter-md">
-                <a href="#top" className="flex min-w-0 items-center gap-gutter-sm rounded-md" aria-label={`${PROFILE.name}, back to top`}>
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary font-mono text-mono-md text-on-primary" aria-hidden="true">
+                <a href="#top" className="flex min-h-11 min-w-0 items-center gap-3 rounded-md" aria-label={`${PROFILE.name}, back to top`}>
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-primary font-display text-label-lg font-bold text-on-primary" aria-hidden="true">
                         VS
                     </span>
                     <span className="flex min-w-0 flex-col">
-                        <span className="truncate font-headline text-title-md text-on-surface">{PROFILE.shortName}</span>
-                        <span className="truncate font-mono text-mono-sm text-secondary">{PROFILE.focus}</span>
+                        <span className="truncate font-display text-title-md font-bold text-on-surface">{PROFILE.shortName}</span>
+                        <span className="truncate font-label text-label-sm text-secondary">{PROFILE.focus}</span>
                     </span>
                 </a>
 
+                {/* Segmented pill group; the section in view gets the white "selected" segment. */}
                 <nav aria-label="Primary" className="hidden lg:block">
-                    <ul className="flex items-center gap-gutter-lg">
+                    <ul className="flex items-center gap-0.5 rounded-full border border-outline-subtle bg-surface-subtle p-1">
                         {navItems.map((item) => {
                             const isActive = active === item.id;
                             return (
@@ -85,8 +86,10 @@ const SiteHeader = () => {
                                     <a
                                         href={`#${item.id}`}
                                         aria-current={isActive ? "true" : undefined}
-                                        className={`font-label text-label-lg transition-colors duration-state-change hover:text-primary ${
-                                            isActive ? "text-primary" : "text-on-surface-muted"
+                                        className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 font-label text-label-lg font-medium transition-[background-color,color,box-shadow] duration-state-change xl:px-3.5 ${
+                                            isActive
+                                                ? "bg-surface text-on-surface shadow-segment"
+                                                : "text-on-surface-muted hover:bg-surface hover:text-on-surface"
                                         }`}
                                     >
                                         {item.label}
@@ -102,7 +105,7 @@ const SiteHeader = () => {
                         href={PROFILE.resumeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-secondary h-10 min-h-10 w-10 px-0 py-0 sm:w-auto sm:px-5"
+                        className="btn-primary h-11 w-11 px-0 py-0 sm:w-auto sm:px-5"
                     >
                         <FileText size={18} aria-hidden="true"/>
                         {/* Icon-only on phones so the name in the header stays readable. */}
@@ -111,7 +114,7 @@ const SiteHeader = () => {
                     </a>
                     <button
                         type="button"
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-outline-subtle text-on-surface transition-colors duration-state-change hover:bg-surface-subtle lg:hidden"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-outline-subtle text-on-surface transition-colors duration-state-change hover:bg-surface-subtle lg:hidden"
                         aria-expanded={open}
                         aria-controls="mobile-nav"
                         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
