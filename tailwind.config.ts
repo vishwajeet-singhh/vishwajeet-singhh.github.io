@@ -1,25 +1,30 @@
 import type {Config} from "tailwindcss";
 
-// Design tokens from the "Cobalt & Teal" design system (Google Stitch export).
+// Design tokens for the "Bento" direction: white page, slate panels, blue actions, teal metrics.
 // Difficulty and heatmap colours are CSS custom properties in src/index.css.
+// Contrast on white: primary 5.2:1, secondary 5.5:1, on-surface-muted 7.6:1 (all pass WCAG AA).
 const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
-const sans = ["'IBM Plex Sans'", "ui-sans-serif", "system-ui", "sans-serif"];
-const display = ["'Plus Jakarta Sans'", "ui-sans-serif", "system-ui", "sans-serif"];
+const sans = ["Inter", "ui-sans-serif", "system-ui", "sans-serif"];
+const display = ["Manrope", "Inter", "ui-sans-serif", "system-ui", "sans-serif"];
 
 export default {
     content: ["./index.html", "./src/**/*.{ts,tsx}"],
     theme: {
         extend: {
             colors: {
-                // Cobalt toned down from the Stitch export (#1D4ED8) to a calmer blue;
-                // still 5.8:1 on white, so it passes WCAG AA for text and buttons.
-                primary: "#3D63B0",
+                primary: "#2563EB",
+                // Hover and pressed state for primary actions.
+                "primary-strong": "#1D4ED8",
                 "on-primary": "#FFFFFF",
-                "primary-soft": "#EEF3FA",
-                "on-primary-soft": "#2A4373",
+                "primary-soft": "#EFF6FF",
+                "primary-outline": "#BFDBFE",
+                "on-primary-soft": "#1E3A8A",
                 secondary: "#0F766E",
+                // Decorative teal (dots, markers). Too light for text: 2.5:1 on white.
+                "secondary-mark": "#14B8A6",
                 "on-secondary": "#FFFFFF",
                 "secondary-soft": "#F0FDFA",
+                "secondary-outline": "#99F6E4",
                 "on-secondary-soft": "#115E59",
                 surface: "#FFFFFF",
                 "surface-subtle": "#F8FAFC",
@@ -42,17 +47,20 @@ export default {
                 mono: ["'0xProto Web'", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
             },
             fontSize: {
-                "display-lg": ["52px", {lineHeight: "58px", letterSpacing: "-1.2px", fontWeight: "700"}],
-                "display-lg-mobile": ["32px", {lineHeight: "38px", letterSpacing: "-0.6px", fontWeight: "700"}],
-                "headline-lg": ["36px", {lineHeight: "42px", letterSpacing: "-0.8px", fontWeight: "700"}],
-                "headline-lg-mobile": ["28px", {lineHeight: "34px", letterSpacing: "-0.4px", fontWeight: "700"}],
-                "headline-md": ["24px", {lineHeight: "30px", letterSpacing: "-0.3px", fontWeight: "600"}],
-                "title-lg": ["20px", {lineHeight: "28px", letterSpacing: "-0.2px", fontWeight: "600"}],
+                "display-lg": ["54px", {lineHeight: "58px", letterSpacing: "-1.9px", fontWeight: "800"}],
+                "display-lg-mobile": ["38px", {lineHeight: "42px", letterSpacing: "-1.2px", fontWeight: "800"}],
+                "headline-lg": ["34px", {lineHeight: "40px", letterSpacing: "-0.85px", fontWeight: "800"}],
+                "headline-lg-mobile": ["28px", {lineHeight: "34px", letterSpacing: "-0.6px", fontWeight: "800"}],
+                "headline-md": ["22px", {lineHeight: "28px", letterSpacing: "-0.33px", fontWeight: "700"}],
+                "metric-lg": ["34px", {lineHeight: "40px", letterSpacing: "-0.7px", fontWeight: "800"}],
+                "metric-md": ["28px", {lineHeight: "32px", letterSpacing: "-0.56px", fontWeight: "800"}],
+                "title-lg": ["20px", {lineHeight: "28px", letterSpacing: "-0.2px", fontWeight: "700"}],
                 "title-md": ["16px", {lineHeight: "24px", letterSpacing: "0px", fontWeight: "600"}],
                 "body-lg": ["18px", {lineHeight: "28px", letterSpacing: "0px", fontWeight: "400"}],
                 "body-md": ["15px", {lineHeight: "24px", letterSpacing: "0px", fontWeight: "400"}],
                 "label-lg": ["14px", {lineHeight: "20px", letterSpacing: "0px", fontWeight: "600"}],
                 "label-md": ["13px", {lineHeight: "18px", letterSpacing: "0.1px", fontWeight: "500"}],
+                "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.1px", fontWeight: "500"}],
                 "mono-md": ["13px", {lineHeight: "20px", letterSpacing: "0px", fontWeight: "500"}],
                 "mono-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.2px", fontWeight: "500"}],
             },
@@ -70,13 +78,18 @@ export default {
                 "gutter-md": "16px",
                 "gutter-lg": "24px",
                 "gutter-xl": "32px",
-                section: "72px",
+                section: "96px",
             },
             maxWidth: {
                 page: "1200px",
             },
             boxShadow: {
-                lift: "0 4px 20px -4px rgba(15, 23, 42, 0.06)",
+                // Resting card: hairline plus a soft drop.
+                card: "0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.10)",
+                // Hovered clickable card.
+                lift: "0 2px 4px rgba(15, 23, 42, 0.04), 0 16px 32px -16px rgba(15, 23, 42, 0.18)",
+                // Selected item inside a segmented control.
+                segment: "0 1px 2px rgba(15, 23, 42, 0.08)",
                 tooltip: "0 8px 24px -8px rgba(15, 23, 42, 0.16)",
             },
             transitionDuration: {

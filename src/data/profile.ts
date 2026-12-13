@@ -37,15 +37,9 @@ export type Highlight = {
 };
 
 export const HIGHLIGHTS: Highlight[] = [
-    {value: "25+", label: " REST APIs", detail: "built and maintained"},
-    {value: "~95%", label: "Shorter pipeline runtime", detail: "on datasets of 100k+ tables"},
-    {value: "500+", label: "Users and B2B tenants", detail: "on the licensing service"},
+    {value: "25+", label: "Production REST APIs", detail: "in Spring Boot and JPA/Hibernate"},
+    {value: "15", label: "Scrum Master", detail: "engineers on the team, alongside backend work"},
 ];
-
-export type ContributionGroup = {
-    title: string;
-    points: string[];
-};
 
 export type Role = {
     title: string;
@@ -54,7 +48,6 @@ export type Role = {
     location: string;
     summary: string;
     points: string[];
-    groups?: ContributionGroup[];
 };
 
 export const ROLES: Role[] = [
@@ -63,57 +56,17 @@ export const ROLES: Role[] = [
         company: "Maya Data Privacy",
         period: "Jan 2024 – Present",
         location: "Remote",
-        summary: "Working on backend product features in a team of around 20 people.",
-        points: [],
-        groups: [
-            {
-                title: "Licensing service · end-to-end ownership",
-                points: [
-                    "Built and maintained the licensing service and internal generation UI as its **sole developer**, supporting **500+ SaaS users and B2B tenants**, with versioned APIs, domain/user configuration, duration presets, API-version selection and JSON preview/copy/download.",
-                    "Implemented **RSA/SHA-256 digital signatures**, PEM key loading and public-key verification for licence authenticity and integrity, with signed JSON downloads, domain checks, UTC expiry handling, upload/startup validation, scheduled expiry checks, gateway enforcement and synchronised licence-state updates.",
-                    "Connected licence installation to transactional organisation/user provisioning, existing role assignment, licensed user limits and forced initial-password reset; added digitally signed usage audit reports aggregating licensing-period metrics across backend products.",
-                ],
-            },
-            {
-                title: "APIs, databases & batch processing",
-                points: [
-                    "Built and operated **25+ production REST APIs** using Java and Spring Boot, integrating PostgreSQL, Oracle and HANA.",
-                    "Reduced pipeline runtime by **~95%** on **100k+ table datasets** by moving filtering and sampling into SQL and tuning concurrent processing and connection pools.",
-                    "Added job-scoped HikariCP connection pooling with credential-based reuse, configurable limits and cleanup after processing.",
-                    "Improved bulk-insert performance by **~50%** by temporarily disabling active database triggers and keeping persistent records for restoration after processing.",
-                    "Contributed transformation logic and Spring Batch flow handling to ETL workflows, including IP, URL and multilingual email processing with tests.",
-                    "Implemented Kafka producers and consumers for asynchronous backup and utility-processing jobs using Spring Kafka.",
-                    "Added concurrent table processing and background-job handling, including completion/failure status updates and stale-job cleanup.",
-                ],
-            },
-            {
-                title: "AI services & distributed rate limiting",
-                points: [
-                    "Implemented Redis-backed distributed request and token limits across **3 AI providers** using sliding windows and atomic Lua scripts, with token-budget reservation, usage reconciliation and per-user fair-share checks under load.",
-                    "Added validated per-model quota configuration, usage events and an internal usage API; handled provider throttling with model cooldowns, HTTP 429 responses and retry timing.",
-                ],
-            },
-            {
-                title: "Service integrations & bulk operations",
-                points: [
-                    "Added user- and organisation-scoped settings and default-project resolution; enhanced bulk configuration edits/deletes with stable filtered selection, composite-key deduplication, bounded requests and pagination-safe deletion.",
-                    "Added asynchronous file-job completion/failure callbacks, output handoff and project-context propagation; implemented IBAN and credit-card checksum validation, improved phone-number matching and updated spaCy model loading.",
-                ],
-            },
-            {
-                title: "Authentication & user onboarding",
-                points: [
-                    "Integrated Microsoft OAuth2 sign-in with local account creation, existing role assignment and JWT issuance, and corrected access-token expiry after refresh.",
-                    "Added registration email OTP verification with expiry, pending-state cleanup and resend cooldowns/limits; extended organisation-controlled OTP login and password-reset flows.",
-                ],
-            },
-            {
-                title: "Developer tooling & delivery",
-                points: [
-                    "Built and deployed Helix across my GitHub organisation, reducing PR review turnaround by **50%**, with authenticated webhooks, GitHub App authentication and review API integration.",
-                    "Processed reviews asynchronously and validated inline feedback from local Ollama output against pull-request diffs; added Docker packaging and multi-architecture image build/publish workflows.",
-                ],
-            },
+        summary: "Irish product startup. Anonymises personal data in enterprise databases for 10 clients. 15 engineers.",
+        points: [
+            "Cut PII discovery runtime on databases with 100k+ tables from 72 to 1.5 hours (48x faster) by moving filtering and sampling into SQL and scanning tables in parallel with ExecutorService and HikariCP.",
+            "Designed and built, as the only developer, the RSA-signed licensing service for on-premise deployments, used by 10 enterprise clients and 30+ PoCs. Built its validation API and a versioned generation API (v1 and v2). The product verifies licenses with the public key and enforces expiry.",
+            "Designed and built a permission-aware RAG module end to end with Spring AI: SharePoint sync via Microsoft Graph, Apache Tika extraction, in-JVM ONNX embeddings, pgvector semantic search and its REST APIs. Users only see documents they can open in SharePoint.",
+            "Delivered 25+ production REST APIs in Spring Boot and JPA/Hibernate for backup job control and workflow, user management and licensing.",
+            "Built a Redis sliding-window rate limiter for LLM APIs (OpenAI, Anthropic, Gemini) with per-user request and token limits, so no single user can drain the shared quota. Usage is logged for audits.",
+            "Moved backup and anonymisation to Kafka-based async jobs, with REST APIs for job control and status tracking. Runs 50+ jobs a day across SaaS and on-prem, so long jobs no longer block API calls.",
+            "Implemented sign-in and access control: Microsoft Entra ID (OAuth 2.0), email OTP, JWT sessions and role-based access control (RBAC) across 5 roles.",
+            "Reduced SAP HANA bulk-insert time for 10M rows from 4 to 2.5 hours by disabling triggers during loads, with a journal that restores triggers safely after a crash.",
+            "Scrum Master for the 15-engineer team, alongside full-time backend work. Ran sprints, reviewed backend pull requests and mentored multiple interns.",
         ],
     },
     {

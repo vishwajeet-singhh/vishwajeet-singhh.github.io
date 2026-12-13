@@ -103,9 +103,10 @@ Handles are set at the top of `scripts/sources.mjs`.
 
 ## Portfolio presentation
 
-The site follows the "Cobalt & Teal" design system exported from Google Stitch: light only, white and slate surfaces,
-cobalt (`#1D4ED8`) for actions and teal (`#0F766E`) for metrics and labels, Plus Jakarta Sans headings, IBM Plex Sans
-body text and IBM Plex Mono labels, in a 1200px container.
+The site follows the "Bento" design: light only, a white page with white cards (16px radius, hairline border, soft
+shadow) and slate (`#F8FAFC`) inner panels, blue (`#2563EB`) for actions and teal (`#0F766E`) for metrics and labels,
+Manrope headings and Inter body text, in a 1200px container. The hero is a bento grid: intro card, impact tiles and the
+core-stack tile. All tokens live in `tailwind.config.ts`.
 
 Section order: hero (headline, impact metrics and core-stack diagram), About, Selected work (project cards with a
 flow diagram; "Read case study" opens a native `<dialog>`), Experience (one row per role, contributions and tools in

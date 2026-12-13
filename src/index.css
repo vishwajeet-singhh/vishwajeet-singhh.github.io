@@ -40,7 +40,7 @@
     --heat-4: #0f766e;
     --heat-5: #134e4a;
 
-    --header-h: 80px;
+    --header-h: 72px;
 }
 
 @layer base {
@@ -85,9 +85,9 @@
         @apply mx-auto w-full max-w-page px-gutter-lg md:px-gutter-xl;
     }
 
-    /* Section label above every heading: "SELECTED WORK", "EXPERIENCE"… */
+    /* Section label above every heading: "Selected work", "Experience"… */
     .eyebrow {
-        @apply font-mono text-mono-sm uppercase text-secondary;
+        @apply font-label text-label-md font-semibold text-secondary;
     }
 
     .section-title {
@@ -95,42 +95,58 @@
     }
 
     .btn {
-        @apply inline-flex min-h-11 items-center justify-center gap-gutter-sm whitespace-nowrap rounded-full px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change;
+        @apply inline-flex min-h-11 items-center justify-center gap-gutter-sm whitespace-nowrap rounded-lg px-5 py-3 font-label text-label-lg transition-[background-color,border-color,box-shadow,color] duration-state-change ease-state-change;
     }
 
     .btn-primary {
-        @apply btn bg-primary text-on-primary hover:bg-on-primary-soft;
+        @apply btn bg-primary text-on-primary shadow-segment hover:bg-primary-strong;
     }
 
     .btn-secondary {
-        @apply btn border border-outline bg-surface text-primary hover:border-primary hover:bg-primary-soft;
+        @apply btn border border-outline-subtle bg-surface text-on-surface hover:border-outline hover:shadow-card;
     }
 
+    /* The bento building block: white, 16px radius, hairline border, soft drop. */
     .card {
-        @apply min-w-0 rounded-xl border border-outline-subtle bg-surface;
+        @apply min-w-0 rounded-xl border border-outline-subtle bg-surface shadow-card;
     }
 
     .card-pad {
         @apply p-gutter-lg;
     }
 
-    /* Clickable card: border turns cobalt and the card lifts 2px. */
+    /* Clickable card: the border turns blue and the shadow deepens. */
     .card-action {
-        @apply card transition-[border-color,box-shadow,transform] duration-surface-lift ease-surface-lift hover:border-primary hover:shadow-lift motion-safe:hover:-translate-y-0.5;
+        @apply card transition-[border-color,box-shadow,transform] duration-surface-lift ease-surface-lift hover:border-primary-outline hover:shadow-lift;
     }
 
-    /* Pill tag for technologies on project cards. */
+    /* Slate panel inside a card (diagrams, sub-panels). */
+    .panel {
+        @apply rounded-lg border border-outline-subtle bg-surface-subtle;
+    }
+
+    /* Outlined tag for technologies on project cards. */
     .tag {
-        @apply inline-flex items-center rounded-full bg-primary-soft px-2.5 py-1 font-mono text-mono-sm text-on-primary-soft;
+        @apply inline-flex items-center rounded-md border border-outline-subtle bg-surface px-2 py-1 font-label text-label-sm text-on-surface-muted;
     }
 
-    /* Squarer chip for skill and tool lists. */
+    /* Filled chip for skill and tool lists; the colour comes from the caller. */
     .chip {
-        @apply inline-flex items-center rounded-md px-2.5 py-1 font-mono text-mono-sm;
+        @apply inline-flex items-center rounded-md px-2.5 py-1 font-label text-label-sm;
     }
 
     .metric-badge {
-        @apply inline-flex shrink-0 items-center rounded-full border border-outline-subtle bg-secondary-soft px-2.5 py-0.5 font-mono text-mono-sm text-on-secondary-soft tabular-nums;
+        @apply inline-flex shrink-0 items-center rounded-full bg-primary-soft px-2.5 py-1 font-label text-label-sm font-semibold text-on-primary-soft tabular-nums;
+    }
+
+    /* Teal dot + text, for "Software Engineer · …" and similar status labels. */
+    .status-badge {
+        @apply inline-flex items-center gap-gutter-sm self-start rounded-full border border-secondary-soft bg-secondary-soft px-3 py-1.5 font-label text-label-md text-on-secondary-soft;
+    }
+
+    .status-badge::before {
+        content: "";
+        @apply h-1.5 w-1.5 shrink-0 rounded-full bg-secondary-mark;
     }
 
     .text-link {
@@ -142,6 +158,13 @@
     .scrollbar-thin {
         scrollbar-width: thin;
         scrollbar-color: theme("colors.outline") transparent;
+    }
+}
+
+/* Lift clickable cards only where a real pointer hovers, and never with reduced motion. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .card-action:hover {
+        transform: translateY(-2px);
     }
 }
 

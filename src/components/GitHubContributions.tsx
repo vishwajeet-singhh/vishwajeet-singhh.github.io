@@ -25,7 +25,7 @@ const GitHubContributions = () => {
     ];
 
     return (
-        <Section id="github-contributions" eyebrow="Activity" title="GitHub contributions" tone="subtle">
+        <Section id="github-contributions" eyebrow="Activity" title="GitHub contributions">
             <div className="card card-pad">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div>
@@ -33,7 +33,7 @@ const GitHubContributions = () => {
                             {allTime.since ? `All time, since ${allTime.since}` : "Last 12 months"}
                         </p>
                     </div>
-                    <a href={github.url} target="_blank" rel="noopener noreferrer" className="btn-secondary min-h-10 self-start py-2">
+                    <a href={github.url} target="_blank" rel="noopener noreferrer" className="btn-secondary self-start">
                         <GitHubIcon size={15}/>@{github.handle}
                         <ArrowUpRight size={15} aria-hidden="true"/>
                     </a>

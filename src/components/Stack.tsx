@@ -24,7 +24,6 @@ const Stack = () => (
         eyebrow="Technical stack"
         title="Technical skills"
         lede="Technologies and concepts I've used in product development and personal projects."
-        tone="subtle"
     >
         <div className="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2 lg:grid-cols-3">
             {STACK.map((group, index) => {
@@ -33,7 +32,7 @@ const Stack = () => (
                 return (
                     <article key={group.title} className="card card-pad flex h-full flex-col gap-gutter-md">
                         <header className="flex items-center justify-between gap-gutter-sm">
-                            <h3 className="font-headline text-title-lg text-on-surface">{group.title}</h3>
+                            <h3 className="font-display text-title-lg text-on-surface">{group.title}</h3>
                             <Icon size={22} className={`shrink-0 ${tone.icon}`} aria-hidden="true"/>
                         </header>
                         <ul className="flex flex-wrap gap-gutter-xs" aria-label={group.title}>

@@ -86,9 +86,9 @@ const ActivityPanel = () => {
                                     type="button"
                                     aria-pressed={selected}
                                     onClick={() => setFilter(f.id)}
-                                    className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-[13px] transition-colors sm:px-3 ${
+                                    className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-[13px] transition-colors ${
                                         selected
-                                            ? "bg-surface font-semibold text-primary shadow-lift ring-1 ring-outline-subtle"
+                                            ? "bg-surface font-semibold text-primary shadow-segment ring-1 ring-outline-subtle"
                                             : "text-on-surface-muted hover:text-on-surface"
                                     }`}
                                 >

@@ -92,7 +92,7 @@ const PlatformCard = ({id}: { id: PlatformId }) => {
                             href={platform.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group inline-flex items-center gap-1 hover:text-primary"
+                            className="group inline-flex min-h-11 items-center gap-1 hover:text-primary"
                         >
                             {PLATFORM_NAMES[id]}
                             <ArrowUpRight

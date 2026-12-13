@@ -40,16 +40,16 @@ const Sparkline = ({points, height = 36, label}: SparklineProps) => {
     return (
         <div ref={ref} style={{height}}>
             {width > 0 && (
-                <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className="block">
+                <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className="block text-primary">
                     <defs>
                         <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-                            <stop offset="0%" stopColor="#3D63B0" stopOpacity="0.16"/>
-                            <stop offset="100%" stopColor="#3D63B0" stopOpacity="0"/>
+                            <stop offset="0%" stopColor="currentColor" stopOpacity="0.16"/>
+                            <stop offset="100%" stopColor="currentColor" stopOpacity="0"/>
                         </linearGradient>
                     </defs>
                     <path d={area} fill={`url(#${gradientId})`}/>
-                    <path d={line} fill="none" stroke="#3D63B0" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"/>
-                    <circle cx={x(points.length - 1)} cy={y(last.rating)} r={4} fill="#3D63B0" stroke="#FFFFFF" strokeWidth={2}/>
+                    <path d={line} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx={x(points.length - 1)} cy={y(last.rating)} r={4} fill="currentColor" stroke="#FFFFFF" strokeWidth={2}/>
                 </svg>
             )}
         </div>

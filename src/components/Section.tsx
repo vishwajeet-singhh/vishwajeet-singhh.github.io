@@ -8,19 +8,18 @@ type SectionProps = {
     lede?: ReactNode;
     /** Shown at the end of the heading row (e.g. a freshness pill). */
     aside?: ReactNode;
-    /** "subtle" gives the section the slate wash and top/bottom rules. */
-    tone?: "plain" | "subtle";
     /** Heading in a 4-column side column, content in the other 8 (desktop). */
     split?: boolean;
     children: ReactNode;
 };
 
-const Section = ({id, eyebrow, title, lede, aside, tone = "plain", split = false, children}: SectionProps) => {
+/** Every section sits on the white page; its content carries the card styling. */
+const Section = ({id, eyebrow, title, lede, aside, split = false, children}: SectionProps) => {
     const heading = (
-        <div className="flex flex-col gap-gutter-sm">
+        <div className="flex flex-col gap-1.5">
             <span className="eyebrow">{eyebrow}</span>
             <h2 id={`${id}-title`} className="section-title">{title}</h2>
-            {split && lede && <p className="text-body-md text-on-surface-muted">{lede}</p>}
+            {split && lede && <p className="mt-gutter-sm text-body-md text-on-surface-muted">{lede}</p>}
         </div>
     );
 
@@ -28,7 +27,7 @@ const Section = ({id, eyebrow, title, lede, aside, tone = "plain", split = false
         <section
             id={id}
             aria-labelledby={`${id}-title`}
-            className={`py-16 md:py-section ${tone === "subtle" ? "border-y border-outline-subtle bg-surface-subtle" : ""}`}
+            className="pt-16 md:pt-section"
         >
             {split ? (
                 <div className="page-container grid grid-cols-1 gap-gutter-xl lg:grid-cols-12">
